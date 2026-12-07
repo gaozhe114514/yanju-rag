@@ -1650,9 +1650,17 @@
       margin: 12px 0; padding: 8px 12px; border-left: 2px solid var(--brand);
       background: var(--surface-2); color: var(--ink-3);
     }
-    .kb-wiki-body .md-wiki {
+    .kb-wiki-body .md-wiki,
+    .kg-drawer-body .md-wiki,
+    .md-prose .md-wiki {
       color: var(--brand); border-bottom: 1px dashed color-mix(in srgb, var(--brand) 55%, transparent);
-      text-decoration: none;
+      text-decoration: none; cursor: pointer;
+    }
+    .kg-drawer-body .md-wiki:hover,
+    .md-prose .md-wiki:hover {
+      border-bottom-style: solid;
+      background: color-mix(in srgb, var(--brand) 8%, transparent);
+      border-radius: 3px;
     }
     .kb-wiki-body .md-table-wrap { overflow-x: auto; margin: 12px 0; }
     .kb-wiki-body .md-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.65; }
@@ -9746,6 +9754,53 @@
     drawer.appendChild(drawerActs);
     drawer.appendChild(drawerBody);
 
+    // 侧栏正文里的 [[双向链接]] 直接在图谱内跳转到对应节点，绝不触发 # 哈希跳转回问答页
+    drawerBody.addEventListener('click', e => {
+      const link = e.target.closest('.md-wiki');
+      if (!link) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const rawName = (link.dataset.wiki || link.textContent || '').trim();
+      if (!rawName) return;
+      const lower = rawName.toLowerCase();
+      let target = visibleNodes.find(n =>
+        String(n.title || '').trim().toLowerCase() === lower);
+      if (!target) {
+        target = visibleNodes.find(n => {
+          const t = String(n.title || '').trim().toLowerCase();
+          return t && (t.indexOf(lower) >= 0 || lower.indexOf(t) >= 0);
+        });
+      }
+      if (target) {
+        openInspector(target);
+        return;
+      }
+      const hiddenTarget = allNodes.find(n =>
+        String(n.title || '').trim().toLowerCase() === lower);
+      if (hiddenTarget) {
+        if (hiddenTarget.kind === 'document') {
+          openDocPreview(c, {
+            id: String(hiddenTarget.id).replace(/^doc:/, ''),
+            title: hiddenTarget.title,
+          });
+        } else {
+          state.graphDisabledTypes = {};
+          state.graphEgoId = '';
+          drawWikiGraph(host, c, data, size, opts);
+        }
+        return;
+      }
+      const wikiHit = (state.wikiPages || []).find(p =>
+        String(p.title || '').trim().toLowerCase() === lower);
+      if (wikiHit) {
+        state.graphFull = false;
+        state.wikiPageId = wikiHit.id;
+        setKbTab('wiki');
+        return;
+      }
+      toast('当前知识库图谱中未找到「' + rawName + '」节点', 'err');
+    });
+
     let selectedId = '';
     const nodeRefs = {};
 
@@ -15306,6 +15361,11 @@
 
     window.addEventListener('popstate', applyHash);
     window.addEventListener('hashchange', applyHash);
+
+    document.addEventListener('click', e => {
+      const wikiLink = e.target && e.target.closest && e.target.closest('a.md-wiki');
+      if (wikiLink && !e.defaultPrevented) e.preventDefault();
+    });
 
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
