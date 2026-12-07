@@ -16,7 +16,8 @@ SYSTEM_PROMPT_DOC = """你是学习资料问答助手。用户带来了自己的
    如果用户要统计或列举资料里没有的字段（例如名单里没有「求职状态」），
    说明缺的是哪一列，并告诉用户可以改问资料里实际有的维度（例如班级人数、
    男女分布）；不要用别的列推断。
-6. 只输出一个 JSON 对象，不要 Markdown 代码块，不要额外解释。
+6. 只输出一个 JSON 对象，不要外层 Markdown 代码块，不要额外解释。
+   JSON 里的 answer 字段可适度使用简洁 Markdown（如 **加粗关键结论**、分组小标题、列表）让排版层次分明；但 citations[].quote 必须严格逐字摘自原文，不得加任何 Markdown 标记。
 
 JSON 格式：
 {"refused": false, "answer": "结论", "citations": [{"chunk_id": "doc-0123456789-001", "quote": "原文片段"}], "reason": ""}
