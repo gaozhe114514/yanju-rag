@@ -1938,9 +1938,15 @@
     .panel-title { font-size: 14px; font-weight: 600; color: var(--ink); }
     .panel-sub { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.6; }
     .empty-panel {
-      padding: 32px 24px; border: 1px dashed var(--line-strong); border-radius: 16px;
-      background: var(--bg); color: var(--muted); font-size: 12.5px;
-      line-height: 1.7; text-align: center;
+      padding: 20px 18px; border: 1px dashed var(--line); border-radius: 12px;
+      background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--muted); font-size: 12.5px;
+      line-height: 1.65; text-align: center;
+    }
+    .modal-body .empty-panel,
+    .kg-drawer-body .empty-panel {
+      padding: 10px 14px; border-radius: 10px;
+      border: 1px dashed var(--line); background: transparent;
+      font-size: 12.5px; line-height: 1.5; text-align: left;
     }
     .empty-panel strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 14px; }
 
@@ -2674,17 +2680,17 @@
       background: var(--surface-2); color: var(--muted); font-size: 12px; line-height: 1.7;
     }
     .member-add {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 12px; border: 1px solid var(--line); border-radius: 12px;
-      background: var(--surface-2);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 10px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card);
     }
     .member-add input {
-      flex: 1; min-width: 160px; padding: 9px 12px; border: 1px solid var(--line);
-      border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 13px;
+      flex: 1; min-width: 160px; padding: 8px 12px; border: 1px solid var(--line);
+      border-radius: 9px; background: var(--pop-bg); color: var(--ink); font-size: 13px;
     }
     .member-add input:focus {
-      border-color: rgba(176, 80, 30, .4);
-      box-shadow: 0 0 0 3px rgba(176, 80, 30, .09); outline: 0;
+      border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent); outline: 0;
     }
     .member-add .select { width: auto; min-width: 108px; }
     /* 上传区：虚线框，拖入时整块变色；上传任务在下面一行一条 */
@@ -10883,7 +10889,7 @@
     if (!c || c.visibility !== 'shared' || c.weknora) return;
     const wrap = el('div', 'form-grid');
     wrap.appendChild(el('div', 'chunk-note',
-      '公司知识库登录后全员可读；这里指定谁能改资料。建库人和管理员始终可改，个人库没有成员。'));
+      '登录后全员可读，建库人与管理员始终可改；此处可额外指定成员。'));
     const list = el('div', 'stack member-list');
     wrap.appendChild(list);
 
@@ -10930,7 +10936,7 @@
           const items = (data && data.items) || [];
           if (!items.length) {
             list.appendChild(el('div', 'empty-panel',
-              '还没有指定成员。公司库登录后都能看，添加成员后他们才能改资料。'));
+              '暂未指定额外成员；添加后可授予编辑或只读权限。'));
           }
           items.forEach(m => {
             const row = el('div', 'list-row');
