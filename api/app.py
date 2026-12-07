@@ -50,10 +50,10 @@ from answer.gate import RefusalGate
 from answer.providers import DeepSeekProvider, ExtractiveProvider, ProviderError
 from answer.stream import sse
 from kb import Library, LibraryError
-from kb.defaults import ensure_default_library
+from kb.defaults import ensure_company_library, ensure_default_library
 from kb.parsers import ParseError, extension_of, extract_document
-from kb.wiki import (WIKI_KINDS, fallback_pages, generate_entities,
-                     generate_wiki)
+from kb.wiki import (MAX_FALLBACK_PAGES, WIKI_KINDS, fallback_pages,
+                     generate_entities, generate_wiki)
 from kb.weknora import WeKnora, WeKnoraError, WeKnoraSearcher
 from retrieval.vector import BgeEmbedder
 
@@ -335,8 +335,9 @@ class _EmptySearcher:
         return []
 
 
-def _seed_default_wiki(lib, cid: str, provider=None) -> None:
-    """默认库第一次启动时按文档建一套只读 Wiki，匿名访客也能看到效果。"""
+def _seed_default_wiki(lib, cid: str, provider=None,
+                       label: str = "默认知识库") -> None:
+    """预置库启动时按文档建一套 Wiki 与内链，已有手动编辑页会自动保留。"""
     if not cid:
         return
     try:
@@ -344,22 +345,29 @@ def _seed_default_wiki(lib, cid: str, provider=None) -> None:
                 for d in lib.list_documents(cid)
                 if d.get("status") == "completed"]
         docs = [d for d in docs if d]
-        if not lib.wiki_pages(cid):
+        existing_pages = lib.wiki_pages(cid)
+        covered_docs = {
+            did for p in existing_pages for did in (p.get("source_doc_ids") or [])
+        }
+        need_pages = (not existing_pages) or any(
+            d["id"] not in covered_docs for d in docs[:MAX_FALLBACK_PAGES]
+        )
+        if need_pages:
             pages = fallback_pages(cid, docs, lib.collection_chunks(cid))
             if pages:
                 lib.replace_wiki_pages(cid, pages, [])
-                print("默认知识库 Wiki：%d 页" % len(pages))
+                print("%s Wiki：%d 页" % (label, len(pages)))
         lib.rebuild_wiki_links(cid)
-        # 默认库也补一次实体，匿名访客打开图谱就能看到人物 / 部门 / 概念
-        if not lib.wiki_entities(cid) and provider is not None:
+        # 补齐实体，打开知识图谱即可看到人物 / 部门 / 概念三层关联
+        if (not lib.wiki_entities(cid) or need_pages) and provider is not None:
             entities = generate_entities(
                 provider, cid, docs, lib.collection_chunks(cid),
                 exclude_titles=[p.get("title") or "" for p in lib.wiki_pages(cid)])
             if entities:
                 lib.replace_wiki_entities(cid, entities)
-                print("默认知识库实体：%d 个" % len(entities))
+                print("%s实体：%d 个" % (label, len(entities)))
     except Exception as e:
-        print("默认知识库 Wiki 未生成：%s" % e)
+        print("%s Wiki 未生成：%s" % (label, e))
 
 
 def _load() -> None:
@@ -416,12 +424,21 @@ def _load() -> None:
     # 默认资料范围：内置「默认知识库」；示例资料随代码走，换真实资料时直接改库。
     default_coll = ensure_default_library(library)
     default_id = (default_coll or {}).get("id", "")
-    _seed_default_wiki(library, default_id, provider)
+    _seed_default_wiki(library, default_id, provider, label="默认知识库")
+    # 预置「公司知识库」（共享库，登录后全员可读、管理员可维护）。
+    company_coll = ensure_company_library(library)
+    company_id = (company_coll or {}).get("id", "")
+    if company_id:
+        _seed_default_wiki(library, company_id, provider, label="公司知识库")
     default_searcher = library.searcher(default_id) if default_id else None
     default_pipeline = AnswerPipeline(
         default_searcher if default_searcher is not None else _EmptySearcher(),
         provider, gate=gate, prompt_mode="doc")
     print("默认知识库：%s" % ((default_coll or {}).get("name") or "未就绪"))
+    if company_coll:
+        print("公司知识库：%s（%d 篇）" % (
+            company_coll.get("name") or "公司知识库",
+            len(company_coll.get("documents") or [])))
 
     # 配了 WeKnora 就把知识库的进料、切片、召回交给它；
     # 引用校验与拒答始终在本项目。

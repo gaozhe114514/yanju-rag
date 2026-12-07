@@ -13,6 +13,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from .library import wiki_slug
 
 MAX_PAGES = 10
+MAX_FALLBACK_PAGES = 30
 MAX_CHUNK_CHARS = 700
 MAX_PROMPT_CHUNKS = 36
 MAX_SOURCE_CHUNKS = 4
@@ -209,7 +210,7 @@ def fallback_pages(cid: str, docs: Sequence[Dict],
             "body": body, "aliases": [],
             "source_doc_ids": [d["id"]], "source_chunk_ids": source,
         })
-        if len(pages) >= MAX_PAGES:
+        if len(pages) >= MAX_FALLBACK_PAGES:
             break
     return pages
 
