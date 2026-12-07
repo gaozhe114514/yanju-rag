@@ -5396,8 +5396,120 @@
       box-shadow: 0 12px 40px -18px rgba(15, 23, 42, .12);
     }
 
+    /* ---------- v3.7 知识库「资料」页直觉重构（左目录右文档双栏 + 添加资料默认折叠） ---------- */
+    #page-collection .deck-bar {
+      align-items: flex-start; gap: 10px; margin-bottom: 14px;
+    }
+    #page-collection .deck-bar #lib-title { font-size: 18px; font-weight: 600; }
+    #page-collection .deck-bar #lib-desc {
+      margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.5;
+    }
+    #page-collection .deck-bar .deck-bar-acts {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: none;
+    }
+    #page-collection #lib-back,
+    #page-collection #lib-members,
+    #page-collection #lib-del {
+      border-color: transparent; background: transparent; color: var(--muted);
+      padding: 6px 10px; font-size: 12.5px;
+    }
+    #page-collection #lib-back:hover,
+    #page-collection #lib-members:hover {
+      background: var(--wash); color: var(--ink);
+    }
+    #page-collection #lib-del:hover {
+      background: var(--danger-surface); color: var(--danger);
+    }
+    #page-collection #lib-ask {
+      padding: 6px 12px; font-size: 12.5px; font-weight: 500;
+    }
+
+    .kb-docs-layout {
+      display: grid; grid-template-columns: 208px minmax(0, 1fr);
+      gap: 18px; align-items: start;
+    }
+    .kb-docs-aside {
+      position: sticky; top: 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .kb-docs-aside .kb-tree-head {
+      display: flex; align-items: center; gap: 4px; padding: 0 4px; margin: 0;
+    }
+    .kb-docs-aside .kb-tree-title {
+      font-size: 11.5px; font-weight: 600; color: var(--muted-soft);
+      margin-right: auto; letter-spacing: .02em;
+    }
+    .kb-docs-aside .kb-tree-head .row-btn {
+      padding: 2px 6px; font-size: 11.5px;
+    }
+    .kb-docs-aside .kb-folder-tree {
+      margin: 0; max-height: calc(100dvh - 260px); overflow-y: auto;
+      padding: 6px; border-radius: 12px;
+      background: color-mix(in srgb, var(--surface-2) 52%, transparent);
+      border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    }
+    .kb-docs-main { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .kb-docs-main .kb-doc-tools {
+      margin: 0; display: flex; align-items: center; gap: 8px;
+    }
+    .kb-docs-main .kb-doc-tools input {
+      height: 36px; border-radius: 10px; background: var(--surface-2);
+      border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+      font-size: 13px;
+    }
+    .kb-docs-main .kb-doc-tools input:focus {
+      background: var(--card); border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+    }
+    .kb-docs-main .kb-doc-tools .select {
+      height: 36px; border-radius: 10px; font-size: 12.5px;
+    }
+    #kb-add-toggle {
+      height: 36px; padding: 0 13px; white-space: nowrap; flex: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12.5px; font-weight: 500;
+    }
+    #kb-add-toggle[aria-expanded="true"] {
+      background: var(--wash); color: var(--ink); box-shadow: none;
+    }
+    .kb-add-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 2px;
+    }
+    .kb-add-head-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .kb-docs-main #lib-add {
+      margin: 0; animation: page-enter .18s ease both;
+    }
+    .kb-docs-main #lib-add[hidden] { display: none !important; }
+    .kb-docs-main #lib-doc-meta {
+      font-size: 12px; color: var(--muted-soft); padding: 0 2px; margin: 0;
+    }
+    .kb-docs-main .lib-section-title {
+      margin: 8px 0 4px; padding: 0 2px;
+      font-size: 11.5px; font-weight: 600; color: var(--muted-soft);
+      letter-spacing: .01em;
+    }
+    .kb-docs-main .lib-section-title:first-child { margin-top: 0; }
+    .kb-docs-main .kb-doc-row {
+      padding: 11px 14px; border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+      background: var(--card);
+      transition: border-color .14s ease, background .14s ease;
+    }
+    .kb-docs-main .kb-doc-row:hover {
+      border-color: var(--line-strong);
+      background: color-mix(in srgb, var(--surface-2) 45%, var(--card));
+    }
+    .kb-docs-main .kb-doc-row .list-title { font-size: 13.5px; font-weight: 550; }
+    .kb-docs-main .kb-doc-row .list-meta { font-size: 12px; color: var(--muted-soft); margin-top: 3px; }
+
     /* 移动端（≤1024px）零溢出适配 */
     @media (max-width: 1024px) {
+      .kb-docs-layout { grid-template-columns: 1fr; gap: 12px; }
+      .kb-docs-aside { position: static; }
+      .kb-docs-aside .kb-folder-tree { max-height: 170px; }
+      .kb-docs-main .kb-doc-tools { flex-wrap: wrap; }
+      .kb-docs-main .kb-doc-tools input { flex: 1 1 100%; }
+      #kb-add-toggle { margin-left: auto; }
       .main { margin: 0; border: 0; border-radius: 0; height: 100dvh; background: var(--card); }
       .kb-rail {
         width: 100%; border-right: 0; padding: 12px 14px;
@@ -5730,10 +5842,12 @@
             <h2 id="lib-title">知识库</h2>
             <p id="lib-desc"></p>
           </div>
-          <button class="ghost" id="lib-back">返回知识库</button>
-          <button class="ghost" id="lib-ask">用它提问</button>
-          <button class="ghost" id="lib-members" hidden>成员</button>
-          <button class="ghost" id="lib-del">删除知识库</button>
+          <div class="deck-bar-acts">
+            <button class="ghost" id="lib-ask">用它提问</button>
+            <button class="ghost" id="lib-members" hidden>成员</button>
+            <button class="ghost" id="lib-back">返回列表</button>
+            <button class="ghost" id="lib-del">删除</button>
+          </div>
         </div>
         <div class="lib-readonly" id="lib-readonly" hidden>
           这个知识库对你只读。公司库的写权限由管理员或被指定的成员维护；个人库只有建库人自己能改。
@@ -5748,56 +5862,66 @@
           <button type="button" data-kb-tab="settings"><svg class="kb-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"></use></svg><span>设置</span></button>
         </div>
         <div class="kb-pane" data-kb-pane="docs">
-        <div class="kb-tree-head">
-          <span class="kb-tree-title">文件夹</span>
-          <button type="button" class="row-btn" id="kb-folder-new">新建文件夹</button>
-          <button type="button" class="row-btn" id="kb-folder-rename" hidden>重命名</button>
-          <button type="button" class="row-btn danger" id="kb-folder-delete" hidden>删除</button>
-        </div>
-        <div class="kb-folder-tree" id="kb-folder-tree"></div>
-        <div class="kb-doc-tools">
-          <input id="lib-doc-q" type="search" placeholder="搜索资料标题或正文" aria-label="搜索资料">
-          <select id="lib-doc-status" class="select" aria-label="按状态筛选">
-            <option value="">全部状态</option>
-            <option value="completed">已完成</option>
-            <option value="processing">解析中</option>
-            <option value="pending">等待中</option>
-            <option value="failed">失败</option>
-          </select>
-          <span class="kb-doc-count" id="lib-doc-count"></span>
-        </div>
-        <div class="kb-batch" id="lib-doc-batch" hidden>
-          <span id="lib-doc-selected"></span>
-          <button type="button" class="row-btn" data-batch="reparse">重新解析</button>
-          <button type="button" class="row-btn danger" data-batch="delete">删除所选</button>
-        </div>
-        <div class="lib-add" id="lib-add">
-          <input id="lib-doc-title" maxlength="80" placeholder="资料标题（可选，默认取正文第一行）">
-          <div class="lib-meta-row">
-            <input id="lib-doc-folder" maxlength="120" placeholder="文件夹（可选）">
-            <input id="lib-doc-tags" maxlength="300" placeholder="标签，用逗号分隔（可选）">
+          <div class="kb-docs-layout">
+            <aside class="kb-docs-aside">
+              <div class="kb-tree-head">
+                <span class="kb-tree-title">目录</span>
+                <button type="button" class="row-btn" id="kb-folder-new">＋ 新建</button>
+                <button type="button" class="row-btn" id="kb-folder-rename" hidden>改名</button>
+                <button type="button" class="row-btn danger" id="kb-folder-delete" hidden>删除</button>
+              </div>
+              <div class="kb-folder-tree" id="kb-folder-tree"></div>
+            </aside>
+            <div class="kb-docs-main">
+              <div class="kb-doc-tools">
+                <input id="lib-doc-q" type="search" placeholder="搜索当前目录资料标题或正文" aria-label="搜索资料">
+                <select id="lib-doc-status" class="select" aria-label="按状态筛选">
+                  <option value="">全部状态</option>
+                  <option value="completed">已完成</option>
+                  <option value="processing">解析中</option>
+                  <option value="pending">等待中</option>
+                  <option value="failed">失败</option>
+                </select>
+                <button type="button" class="primary" id="kb-add-toggle" aria-expanded="false" hidden>＋ 添加资料</button>
+              </div>
+              <div class="lib-add" id="lib-add" hidden>
+                <div class="kb-add-head">
+                  <span class="kb-add-head-title">添加新资料（粘贴文本、上传文件或从网页导入）</span>
+                  <button type="button" class="row-btn" id="kb-add-close">收起</button>
+                </div>
+                <input id="lib-doc-title" maxlength="80" placeholder="资料标题（可选，默认取正文第一行）">
+                <div class="lib-meta-row">
+                  <input id="lib-doc-folder" maxlength="120" placeholder="文件夹（可选，例如 制度/财务）">
+                  <input id="lib-doc-tags" maxlength="300" placeholder="标签，用逗号分隔（可选）">
+                </div>
+                <textarea id="lib-doc-text" class="import-box" maxlength="50000"
+                          placeholder="把资料正文粘贴进来，至少 20 字。切分后每一段都能逐字引用回原文。"></textarea>
+                <div class="lib-add-row">
+                  <span class="lib-add-hint" id="lib-add-hint">支持中文段落；单篇最多 50000 字，同一篇不要重复添加。</span>
+                  <button class="primary" id="lib-doc-add">保存正文</button>
+                </div>
+                <div class="lib-drop" id="lib-drop" role="button" tabindex="0"
+                     aria-label="上传文件：拖进来，或点击选择">
+                  <span class="lib-drop-main">把文件拖到这里，或点击选择上传</span>
+                  <span class="lib-drop-sub">支持 PDF / Word(.docx) / Excel(.xlsx) / PPT(.pptx) / 图片(OCR) / Markdown / TXT / HTML（单个 ≤ 20MB）</span>
+                  <input type="file" id="lib-file-input" hidden multiple
+                         accept=".pdf,.docx,.xlsx,.pptx,.md,.markdown,.txt,.html,.htm,.csv,.json,.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff">
+                </div>
+                <div class="upload-list" id="lib-uploads"></div>
+                <div class="lib-add-row">
+                  <span class="lib-add-hint">也可以直接从公开网页抓取正文导入。</span>
+                  <button type="button" class="ghost" id="lib-url-add">从链接导入</button>
+                </div>
+              </div>
+              <div class="kb-batch" id="lib-doc-batch" hidden>
+                <span id="lib-doc-selected"></span>
+                <button type="button" class="row-btn" data-batch="reparse">重新解析</button>
+                <button type="button" class="row-btn danger" data-batch="delete">删除所选</button>
+              </div>
+              <div class="bank-meta" id="lib-doc-meta"></div>
+              <div class="stack" id="lib-docs"></div>
+            </div>
           </div>
-          <textarea id="lib-doc-text" class="import-box" maxlength="50000"
-                    placeholder="把资料正文粘贴进来，至少 20 字。切分后每一段都能逐字引用回原文。"></textarea>
-          <div class="lib-add-row">
-            <span class="lib-add-hint" id="lib-add-hint">支持中文段落；单篇最多 50000 字，同一篇不要重复添加。</span>
-            <button class="primary" id="lib-doc-add">添加资料</button>
-          </div>
-          <div class="lib-drop" id="lib-drop" role="button" tabindex="0"
-               aria-label="上传文件：拖进来，或点击选择">
-            <span class="lib-drop-main">把文件拖到这里，或点击选择</span>
-            <span class="lib-drop-sub">PDF / Word(.docx) / Excel(.xlsx) / PPT(.pptx) / 图片(PNG / JPG) / Markdown / TXT / HTML，单个不超过 20MB，一次最多 3 个；图片会走本地 OCR，太糊可能识别不出</span>
-            <input type="file" id="lib-file-input" hidden multiple
-                   accept=".pdf,.docx,.xlsx,.pptx,.md,.markdown,.txt,.html,.htm,.csv,.json,.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff">
-          </div>
-          <div class="upload-list" id="lib-uploads"></div>
-          <div class="lib-add-row">
-            <span class="lib-add-hint">也可以从公开网页导入正文。</span>
-            <button type="button" class="ghost" id="lib-url-add">从链接导入</button>
-          </div>
-        </div>
-        <div class="bank-meta" id="lib-doc-meta"></div>
-        <div class="stack" id="lib-docs"></div>
         </div>
         <div class="kb-pane" data-kb-pane="search" hidden>
           <div class="kb-test-bar">
@@ -10136,6 +10260,7 @@
       state.docStatus = '';
       state.kbFolder = '';
       state.kbFolderOpen = {};
+      state.kbAddOpen = false;
       state.wikiPages = [];
       state.wikiPageId = '';
       state.wikiPage = null;
@@ -10188,8 +10313,14 @@
       if (askBtn) askBtn.hidden = false;
       const canWrite = !!c.can_write;
       const canManage = !!c.can_manage;
+      const addToggle = $('#kb-add-toggle');
+      if (addToggle) {
+        addToggle.hidden = !canWrite;
+        addToggle.setAttribute('aria-expanded', state.kbAddOpen && canWrite ? 'true' : 'false');
+        addToggle.textContent = state.kbAddOpen && canWrite ? '收起表单' : '＋ 添加资料';
+      }
       const addBox = $('#lib-add');
-      if (addBox) addBox.hidden = !canWrite;
+      if (addBox) addBox.hidden = !(canWrite && state.kbAddOpen);
       const readonly = $('#lib-readonly');
       if (readonly) {
         readonly.hidden = canWrite;
@@ -10284,28 +10415,27 @@
       String(b.folder || ''), 'zh-CN'));
     const failed = all.filter(d => d.status === 'failed').length;
     if ($('#lib-doc-meta')) {
-      $('#lib-doc-meta').textContent = list.length === all.length
-        ? '共 ' + all.length + ' 篇资料 · ' + (c.chunks || 0) + ' 段'
-        : '显示 ' + list.length + ' / ' + all.length + ' 篇 · ' + (c.chunks || 0) + ' 段';
-    }
-    if ($('#lib-doc-count')) {
-      $('#lib-doc-count').textContent = '共 ' + all.length + ' 篇' +
-        (failed ? ' · ' + failed + ' 篇失败' : '');
+      const scopeText = state.kbFolder ? state.kbFolder.replace(/\//g, ' / ') : '全部资料';
+      $('#lib-doc-meta').textContent = scopeText + ' · ' +
+        (list.length === all.length
+          ? all.length + ' 篇资料 · ' + (c.chunks || 0) + ' 段可引用片段'
+          : '显示 ' + list.length + ' / ' + all.length + ' 篇') +
+        (failed ? ' · ' + failed + ' 篇解析失败' : '');
     }
     updateBatchBar();
     if (!list.length) {
       box.appendChild(el('div', 'empty-panel', all.length
-        ? '没有符合条件的资料，换个搜索词或状态筛选。'
+        ? '当前目录下没有匹配的资料，换个目录或清空搜索词看看。'
         : (canWrite
-          ? '这个库还没有资料。把一段正文粘贴到上面，或把文件拖进上传区。'
+          ? '这个库还没有资料，点右上角「＋ 添加资料」粘贴文本或上传文件即可开始。'
           : '这个库还没有资料。写权限在公司库管理员或被指定的成员手里。')));
       return;
     }
     let currentFolder = null;
     list.forEach(d => {
       const folder = String(d.folder || '');
-      if (folder && folder !== currentFolder) {
-        box.appendChild(el('div', 'lib-section-title', '文件夹：' + folder));
+      if (folder && folder !== currentFolder && folder !== state.kbFolder) {
+        box.appendChild(el('div', 'lib-section-title', folder.replace(/\//g, ' / ')));
       }
       currentFolder = folder;
       const row = el('div', 'list-row kb-doc-row');
@@ -10333,12 +10463,11 @@
       }
       main.appendChild(titleLine);
       const bits = [];
-      if (d.folder) bits.push('文件夹 ' + d.folder);
       if ((d.tags || []).length) bits.push((d.tags || []).map(t => '#' + t).join(' '));
       if (d.chars) bits.push(d.chars + ' 字');
       bits.push((d.chunks || 0) + ' 段');
       if (d.bytes) bits.push(Math.max(1, Math.round(d.bytes / 1024)) + ' KB');
-      if (d.source) bits.push(d.source);
+      if (d.source && d.source.indexOf('data/curated/') !== 0) bits.push(d.source);
       main.appendChild(el('div', 'list-meta', bits.join(' · ')));
       if (d.error) main.appendChild(el('div', 'list-meta err', d.error));
       row.appendChild(main);
@@ -14349,6 +14478,28 @@
     if (scopeBtn) scopeBtn.addEventListener('click', openInputSettings);
     renderInputSettingsChip();
 
+    const setKbAddOpen = (open) => {
+      state.kbAddOpen = !!open;
+      const box = $('#lib-add');
+      const tog = $('#kb-add-toggle');
+      if (box) box.hidden = !state.kbAddOpen;
+      if (tog) {
+        tog.setAttribute('aria-expanded', state.kbAddOpen ? 'true' : 'false');
+        tog.textContent = state.kbAddOpen ? '收起表单' : '＋ 添加资料';
+      }
+      if (state.kbAddOpen) {
+        const folderInp = $('#lib-doc-folder');
+        if (folderInp && !folderInp.value && state.kbFolder) {
+          folderInp.value = state.kbFolder;
+        }
+        const titleInp = $('#lib-doc-title');
+        if (titleInp) titleInp.focus();
+      }
+    };
+    const addToggleBtn = $('#kb-add-toggle');
+    if (addToggleBtn) addToggleBtn.addEventListener('click', () => setKbAddOpen(!state.kbAddOpen));
+    const addCloseBtn = $('#kb-add-close');
+    if (addCloseBtn) addCloseBtn.addEventListener('click', () => setKbAddOpen(false));
     $('#lib-doc-add').addEventListener('click', addLibraryDoc);
     const libDrop = $('#lib-drop');
     const libInput = $('#lib-file-input');
