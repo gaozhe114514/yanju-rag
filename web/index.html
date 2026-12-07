@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#f5f6fa">
+  <meta name="theme-color" content="#f8f9fa">
   <!-- 前端版本写在这里，设置页会拿它和后端 /version 对照 -->
   <meta name="app-version" content="0.86.0">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='55%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%23A855F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='%23FFFFFF' stroke='%23E4E6F1' stroke-width='1.5'/%3E%3Cpath d='M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 14.5H23.5' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M12.5 21.5H19.5' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round' opacity='.72'/%3E%3Ccircle cx='24' cy='21.5' r='1.85' fill='%237C3AED'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23202124'/%3E%3Cstop offset='55%25' stop-color='%235F6368'/%3E%3Cstop offset='100%25' stop-color='%239AA0A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='%23FFFFFF' stroke='%23E6E8EC' stroke-width='1.5'/%3E%3Cpath d='M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 14.5H23.5' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M12.5 21.5H19.5' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round' opacity='.72'/%3E%3Ccircle cx='24' cy='21.5' r='1.85' fill='%235F6368'/%3E%3C/svg%3E">
   <title>言据 · 可引用知识库</title>
   <script>
     // 首帧就把主题挂上，避免从默认色闪一下再变色；主脚本里 applyPrefs 会再同步一次。
@@ -60,30 +60,30 @@
   <style>
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     :root {
-      /* 反重力（Antigravity）浅色默认色板：冰雾浅灰紫画布 + 纯白浮卡 + 鲜明紫罗兰主色 */
+      /* 反重力（Antigravity）官网同款浅灰默认色板：极浅冷灰外框 + 纯白浮纸 + 克制中性炭灰主色 */
       color-scheme: light;
-      --bg: #f5f6fa; --card: #ffffff; --pop-bg: #ffffff; --ink: #1e2030; --muted: #666c84;
-      --line: #e4e6f1; --brand: #7c3aed; --brand-dark: #6d28d9;
-      --brand-soft: #f2ecff; --cream: #eef0f7; --muted-surface: #eceef6;
-      --wash: #e5e8f4;
-      --brand-light: #8b5cf6; --on-brand: #ffffff; --on-ink: #ffffff;
-      --ink-2: #34384e; --ink-3: #525870;
-      --line-strong: #cdd2e4; --surface-2: #f7f8fc;
-      --muted-soft: #8a91a8;
+      --bg: #f8f9fa; --card: #ffffff; --pop-bg: #ffffff; --ink: #202124; --muted: #6e737c;
+      --line: #e6e8ec; --brand: #3c4043; --brand-dark: #202124;
+      --brand-soft: #f1f3f5; --cream: #f8f9fa; --muted-surface: #f1f3f5;
+      --wash: #eceef1;
+      --brand-light: #5f6368; --on-brand: #ffffff; --on-ink: #ffffff;
+      --ink-2: #3c4043; --ink-3: #5f6368;
+      --line-strong: #d2d6dc; --surface-2: #f4f5f7;
+      --muted-soft: #9aa0a6;
       --ok: #15803d; --ok-surface: #ecfdf3;
       --warn: #b45309; --warn-surface: #fffbeb;
       --danger: #dc2626; --danger-surface: #fef2f2;
-      --info: #4f46e5; --info-dark: #4338ca;
-      --info-surface: #eef2ff; --info-line: #c7d2fe;
-      --violet: #7c3aed; --violet-surface: #f3eeff; --violet-line: #ddd6fe;
+      --info: #374151; --info-dark: #1f2937;
+      --info-surface: #f3f4f6; --info-line: #d1d5db;
+      --violet: #5f6368; --violet-surface: #f1f3f5; --violet-line: #dadce0;
       --paper: var(--cream); --paper-deep: var(--wash);
       --accent: var(--brand); --accent-soft: var(--brand-soft);
       --pine-soft: var(--wash);
-      --mark-a: #7c3aed; --mark-b: #6366f1; --mark-c: #a855f7;
+      --mark-a: #3c4043; --mark-b: #747982; --mark-c: #adb2ba;
       --display: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
       --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-      --shadow-sm: 0 1px 2px rgba(30, 32, 48, .04), 0 4px 12px -4px rgba(30, 32, 48, .05);
-      --shadow-raised: 0 20px 44px -14px rgba(30, 32, 48, .14), 0 4px 12px -2px rgba(30, 32, 48, .06);
+      --shadow-sm: 0 1px 2px rgba(32, 33, 36, .035), 0 4px 12px -4px rgba(32, 33, 36, .04);
+      --shadow-raised: 0 20px 44px -14px rgba(32, 33, 36, .12), 0 4px 12px -2px rgba(32, 33, 36, .05);
     }
 
     /* 四套色板：石墨（默认方案 A）/ 雪白（方案 A 浅色）/ 奶油（暖纸）/ 琉璃（克制暗靛磨砂） */
@@ -4834,15 +4834,28 @@
       border-color: var(--line);
       box-shadow: 0 1px 0 #ffffff inset, 0 10px 26px -10px color-mix(in srgb, var(--brand) 22%, rgba(30, 32, 48, .16));
     }
-    html[data-theme="light"] .primary,
-    html[data-theme="light"] .composer-bar .send {
-      background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-      box-shadow: 0 2px 8px -2px rgba(124, 58, 237, .38);
+    html[data-theme="light"] .primary {
+      background: #2f3338; color: #ffffff;
+      box-shadow: 0 1px 2px rgba(32, 33, 36, .12);
     }
-    html[data-theme="light"] .primary:hover,
-    html[data-theme="light"] .composer-bar .send:hover {
-      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-      box-shadow: 0 4px 14px -2px rgba(124, 58, 237, .46);
+    html[data-theme="light"] .primary:hover {
+      background: #1f2328;
+      box-shadow: 0 3px 10px -4px rgba(32, 33, 36, .28);
+    }
+    html[data-theme="light"] .composer-bar .send {
+      background: #eef0f2; color: #3c4043;
+      box-shadow: none;
+    }
+    html[data-theme="light"] .composer-bar .send:hover,
+    html[data-theme="light"] .composer-tray:focus-within .composer-bar .send:hover {
+      background: #202124; color: #ffffff;
+      box-shadow: 0 2px 8px -2px rgba(32, 33, 36, .26);
+    }
+    html[data-theme="light"] .composer-tray:focus-within .composer-bar .send {
+      background: #3c4043; color: #ffffff;
+    }
+    html[data-theme="light"] .doc-view mark {
+      background: #fef3c7; border-bottom-color: #d97706;
     }
     .home-seal svg { width: 34px; height: 34px; }
     .home-eyebrow {
@@ -4977,12 +4990,12 @@
     /* ---------- v3.6 反重力官网级全站极简降噪（纯白浮纸画布 / 无框侧栏 / 落底双层托盘输入框 / 全站去冗余） ---------- */
     /* 1. 全局壳层：极浅静谧外框 + 右侧纯白圆角浮纸画布（复刻 antigravity.google.com 空间感） */
     html[data-theme="light"] {
-      --bg: #f6f7fb;
-      --cream: #f6f7fb;
-      --surface-2: #f2f4f9;
-      --wash: #eaedf6;
-      --line: #e7eaf3;
-      --line-strong: #d5d9e8;
+      --bg: #f8f9fa;
+      --cream: #f8f9fa;
+      --surface-2: #f4f5f7;
+      --wash: #eceef1;
+      --line: #e6e8ec;
+      --line-strong: #d2d6dc;
     }
     html[data-theme="light"] body,
     html[data-theme="light"] .app,
@@ -5098,7 +5111,11 @@
     .home-sculpt-mark {
       width: 56px; height: 56px;
       display: grid; place-items: center;
-      opacity: .84;
+      opacity: .72;
+    }
+    html[data-theme="light"] .home-sculpt-mark {
+      --mark-a: #9aa0a6; --mark-b: #bdc1c6; --mark-c: #d6d9de;
+      opacity: 1;
     }
     .home-sculpt-mark svg { width: 52px; height: 52px; display: block; }
     #page-chat .empty.home h2 {
@@ -5123,9 +5140,14 @@
       padding: 4px;
       transition: border-color .18s ease, box-shadow .18s ease;
     }
+    html[data-theme="light"] .composer-tray,
+    html[data-theme="snow"] .composer-tray {
+      background: #f7f8f9;
+      border-color: #eaecf0;
+    }
     .composer-tray:focus-within {
-      border-color: color-mix(in srgb, var(--brand) 38%, transparent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 8%, transparent);
+      border-color: color-mix(in srgb, var(--line-strong) 92%, transparent);
+      box-shadow: 0 4px 20px -10px rgba(32, 33, 36, .1);
     }
     .composer-tray-top {
       display: flex; align-items: center; justify-content: space-between;
@@ -5156,7 +5178,9 @@
     }
     html[data-theme="snow"] #page-chat .composer,
     html[data-theme="light"] #page-chat .composer {
-      box-shadow: 0 1px 3px rgba(15, 23, 42, .03);
+      background: #ffffff;
+      border-color: #ebedf0;
+      box-shadow: 0 1px 4px rgba(32, 33, 36, .03);
     }
     #page-chat .composer:focus-within {
       border-color: color-mix(in srgb, var(--line-strong) 80%, transparent);
@@ -6179,11 +6203,11 @@
     tools: DEFAULT_TOOLS
   };
 
-  // 四套色板：反重力（默认冰雾浅紫灰·电光紫）、石墨（深石墨·科技蓝）、雪白（极简冷白·墨蓝）、
+  // 四套色板：反重力（默认极浅冷灰·中性炭灰）、石墨（深石墨·科技蓝）、雪白（极简冷白·墨蓝）、
   // 琉璃（克制暗靛磨砂）。dot 是色卡圆点用的固定色，不跟当前主题走。
   const THEMES = [
-    {key: 'light', name: '反重力', en: 'Antigravity', dot: '#7c3aed', bg: '#f5f6fa',
-     card: '#ffffff', ink: '#1e2030', line: '#e4e6f1', side: '#eef0f7', brand: '#7c3aed'},
+    {key: 'light', name: '反重力', en: 'Antigravity', dot: '#3c4043', bg: '#f8f9fa',
+     card: '#ffffff', ink: '#202124', line: '#e6e8ec', side: '#f8f9fa', brand: '#3c4043'},
     {key: 'dark', name: '石墨', en: 'Graphite', dot: '#3b82f6', bg: '#0d0f12',
      card: '#15181e', ink: '#f1f5f9', line: 'rgba(255,255,255,.14)', side: '#111419', brand: '#3b82f6'},
     {key: 'snow', name: '雪白', en: 'Snow', dot: '#2563eb', bg: '#ffffff',
@@ -13264,7 +13288,7 @@
     {key: 'general', group: '个人', icon: 'i-gear', label: '通用',
      lede: '启动页与界面动效。'},
     {key: 'appearance', group: '个人', icon: 'i-sun', label: '外观',
-     lede: '四套主题色板，点选立即生效；默认使用清爽通透的反重力浅紫灰配色。'},
+     lede: '四套主题色板，点选立即生效；默认使用清爽克制的反重力浅灰纯白配色。'},
     {key: 'data', group: '个人', icon: 'i-db', label: '本机数据',
      lede: '所有内容都保存在本机浏览器，清掉就找不回来。'},
     {key: 'tools', group: '服务', icon: 'i-tool', label: '工具',
@@ -13690,7 +13714,7 @@
     const sec = setSection('主题',
       '点选任意色板卡片立即生效，实时预览整站配色。');
     const row = setRow('配色方案',
-      '反重力（默认）是冰雾浅紫灰 + 纯白浮卡 + 紫罗兰；石墨是深石墨黑 + 科技蓝；雪白是极简冷白 + 墨蓝；' +
+      '反重力（默认）是极浅冷灰 + 纯白浮纸 + 中性炭灰；石墨是深石墨黑 + 科技蓝；雪白是极简冷白 + 墨蓝；' +
       '琉璃是克制暗靛磨砂。');
     row.row.classList.add('set-row-block');
     const grid = el('div', 'set-themes');
