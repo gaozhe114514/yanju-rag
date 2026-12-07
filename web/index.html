@@ -4974,16 +4974,228 @@
     }
     .kb-health-kpi:hover { border-color: var(--line-strong); transform: translateY(-1px); }
 
+    /* ---------- v3.5 反重力极简对话工作台（去冗余卡片 / 一体化大圆角输入框 / 左下角小字推荐 / 轻盈侧栏） ---------- */
+    /* 1. 轻盈静谧侧栏：去掉生硬竖条与厚重白框 */
+    .sidebar {
+      border-right: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+    }
+    .side-toggle {
+      border-color: transparent; background: transparent;
+    }
+    .side-toggle:hover {
+      background: color-mix(in srgb, var(--wash) 85%, transparent);
+      border-color: transparent; color: var(--ink);
+    }
+    .new-chat {
+      justify-content: flex-start; gap: 8px;
+      height: 36px; padding: 0 12px; border-radius: 10px;
+      background: color-mix(in srgb, var(--card) 72%, transparent);
+      border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+      box-shadow: none; font-size: 13px; font-weight: 500; color: var(--ink-2);
+    }
+    .new-chat:hover {
+      background: var(--card); border-color: var(--line);
+      color: var(--ink); box-shadow: 0 2px 8px -4px rgba(30, 32, 48, .12);
+      transform: none;
+    }
+    .new-chat .new-chat-ico { color: var(--brand); font-size: 14px; }
+    html[data-theme="dark"] .new-chat .new-chat-ico,
+    html[data-theme="glass"] .new-chat .new-chat-ico { color: var(--brand-light); }
+    .nav { gap: 3px; }
+    .nav button {
+      height: 36px; padding: 0 11px; gap: 10px; border-radius: 10px;
+      font-size: 13px; font-weight: 450; color: var(--ink-3);
+    }
+    .nav button:hover {
+      background: color-mix(in srgb, var(--wash) 62%, transparent); color: var(--ink);
+    }
+    .nav button.active {
+      background: var(--wash); color: var(--ink); font-weight: 550;
+    }
+    .nav button.active::before { display: none; }
+    .nav button.active .nav-ico { color: var(--brand); }
+    html[data-theme="dark"] .nav button.active .nav-ico,
+    html[data-theme="glass"] .nav button.active .nav-ico { color: var(--brand-light); }
+    .side-title {
+      font-size: 11px; font-weight: 500; letter-spacing: .02em;
+      color: var(--muted-soft); padding: 0 10px;
+    }
+    .conv-empty { padding: 6px 10px; font-size: 12px; color: var(--muted-soft); }
+    .conv-item { border-radius: 9px; padding: 7px 10px; }
+    .side-foot { border-top: 0; padding-top: 8px; }
+    .side-foot-card {
+      padding: 6px 7px; border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--line) 62%, transparent);
+      background: color-mix(in srgb, var(--card) 58%, transparent);
+    }
+    .side-foot-card .token-btn { padding: 6px 8px; border-radius: 8px; }
+    .side-foot-card .side-note {
+      padding: 2px 8px 4px; margin-top: 1px; border-top: 0;
+      font-size: 11px; color: var(--muted-soft);
+    }
+
+    /* 2. 首页极简空态：撤掉网格与展厅冗余块，左对齐静谧构图 */
+    #page-chat.is-home {
+      justify-content: center;
+      padding-bottom: 10vh;
+    }
+    #page-chat.is-home::before {
+      height: 300px;
+      background-image: radial-gradient(ellipse 56% 62% at 50% -18%, color-mix(in srgb, var(--brand) 7%, transparent), transparent 72%);
+      background-size: 100% 100%;
+      mask-image: none; -webkit-mask-image: none;
+    }
+    #page-chat.is-home .messages {
+      padding: 0 32px 20px; width: 100%; max-width: 784px; margin: 0 auto;
+    }
+    #page-chat .empty.home {
+      max-width: 720px; width: 100%; margin: 0 auto;
+      text-align: left; align-items: flex-start; gap: 0;
+    }
+    .home-head-row {
+      display: flex; align-items: center; gap: 11px;
+    }
+    .home-mark {
+      width: 28px; height: 28px; flex: none;
+      display: grid; place-items: center;
+    }
+    .home-mark svg { width: 26px; height: 26px; display: block; }
+    #page-chat .empty.home h2 {
+      font-size: 25px; font-weight: 500; letter-spacing: -.02em; line-height: 1.32;
+      background: none; -webkit-background-clip: initial; background-clip: initial;
+      color: var(--ink);
+    }
+    .home-sub {
+      margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55;
+    }
+
+    /* 3. 反重力一体化大圆角悬浮对话框（首页与对话态统一） */
+    #page-chat.is-home .composer-wrap {
+      padding: 0 32px; max-width: 784px;
+    }
+    #page-chat .composer-wrap { padding: 10px 32px 20px; }
+    #page-chat .composer {
+      max-width: 720px; border-radius: 20px;
+      padding: 14px 14px 11px 18px;
+      border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
+      background: var(--card);
+      box-shadow: 0 8px 30px -12px rgba(0, 0, 0, .28), 0 1px 2px rgba(0, 0, 0, .12);
+      transition: border-color .18s ease, box-shadow .2s ease;
+    }
+    html[data-theme="snow"] #page-chat .composer,
+    html[data-theme="light"] #page-chat .composer {
+      box-shadow: 0 6px 26px -10px rgba(30, 32, 48, .08), 0 1px 3px rgba(30, 32, 48, .04);
+    }
+    #page-chat .composer:focus-within {
+      border-color: color-mix(in srgb, var(--brand) 44%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 10%, transparent),
+                  0 10px 32px -12px rgba(30, 32, 48, .12);
+    }
+    #page-chat .composer textarea {
+      min-height: 34px; max-height: 190px; padding: 2px 4px 6px 0;
+      font-size: 15px; line-height: 1.6; color: var(--ink);
+    }
+    #page-chat .composer textarea::placeholder { color: var(--muted-soft); }
+    #page-chat .composer-bar {
+      margin-top: 2px; padding: 4px 0 0; border-top: 0; gap: 6px;
+    }
+    #page-chat .composer-bar .composer-chip {
+      height: 30px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-size: 12.5px; font-weight: 450;
+    }
+    #page-chat .composer-bar .composer-chip:hover {
+      background: color-mix(in srgb, var(--wash) 80%, transparent);
+      border-color: transparent; color: var(--ink);
+    }
+    #page-chat .composer-bar .composer-chip.on {
+      background: var(--brand-soft);
+      border-color: color-mix(in srgb, var(--brand) 24%, transparent);
+      color: var(--brand);
+    }
+    html[data-theme="dark"] #page-chat .composer-bar .composer-chip.on,
+    html[data-theme="glass"] #page-chat .composer-bar .composer-chip.on { color: var(--brand-light); }
+    .composer-kbd { display: none; }
+    .composer-bar .send {
+      margin-left: auto;
+      width: 34px; height: 34px; border-radius: 999px;
+      transition: transform .14s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .composer-bar .send:hover { transform: scale(1.04); }
+
+    /* 4. 推荐问题收束在输入框左下角小字：极简轻量、不抢视线 */
+    .home-below {
+      max-width: 784px; width: 100%; margin: 14px auto 0; padding: 0 32px;
+      align-items: flex-start; gap: 0;
+    }
+    .home-suggest-wrap {
+      width: 100%; max-width: 720px; margin: 0 auto;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    }
+    .home-suggest {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      min-width: 0;
+    }
+    .home-suggest-label {
+      padding: 0 8px 4px; font-size: 11px; font-weight: 500;
+      color: var(--muted-soft); letter-spacing: .02em; user-select: none;
+    }
+    .home-below .home-suggest-item,
+    .home-below .home-suggest-item.home-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      max-width: 100%; padding: 3.5px 9px 3.5px 6px; border-radius: 7px;
+      border: 0; background: transparent; box-shadow: none; transform: none;
+      color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
+      transition: background .14s ease, color .14s ease;
+    }
+    .home-below .home-suggest-item:hover,
+    .home-below .home-suggest-item.home-chip:hover {
+      border: 0; box-shadow: none; transform: none;
+      background: color-mix(in srgb, var(--wash) 75%, transparent);
+      color: var(--ink);
+    }
+    .home-suggest-ico {
+      flex: none; font-size: 11.5px; color: var(--muted-soft);
+      transition: color .14s ease, transform .14s ease;
+    }
+    .home-suggest-item:hover .home-suggest-ico {
+      color: var(--brand); transform: translateX(2px);
+    }
+    html[data-theme="dark"] .home-suggest-item:hover .home-suggest-ico,
+    html[data-theme="glass"] .home-suggest-item:hover .home-suggest-ico {
+      color: var(--brand-light);
+    }
+    .home-suggest-text {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .home-foot-mini {
+      flex: none; display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 4px 4px 8px; font-size: 11.5px; color: var(--muted-soft);
+      white-space: nowrap;
+    }
+    .home-foot-mini .home-own { font-size: 11.5px; }
+
+    /* 5. 对话气泡柔化：与反重力轻盈质感一致 */
+    #page-chat .messages > .msg { max-width: 720px; }
+    .user-bubble {
+      border: 0; border-radius: 18px 18px 6px 18px;
+      padding: 10px 16px; background: var(--wash);
+    }
+
     @media (max-width: 1024px) {
+      #page-chat.is-home { justify-content: center; padding-bottom: 16px; }
+      #page-chat.is-home .messages { padding: 8px 16px 14px; }
+      #page-chat.is-home .composer-wrap { padding: 0 16px; }
+      #page-chat .composer-wrap { padding: 8px 14px 12px; }
+      #page-chat .composer { border-radius: 18px; padding: 13px 13px 10px 15px; }
+      #page-chat .empty.home h2 { font-size: 22px; }
+      .home-sub { margin: 6px 0 0 0; font-size: 12.5px; }
+      .home-below { padding: 0 16px; margin-top: 12px; }
+      .home-suggest-wrap { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .home-foot-mini { padding-left: 8px; }
       .composer-kbd { display: none; }
       .composer-bar .send { margin-left: auto; }
       .kb-health-kpi-val { font-size: 18px; }
-      .home-grid { grid-template-columns: 1fr; gap: 8px; }
-      .home-card { padding: 10px 12px; }
-      .home-seal { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 12px; }
-      .home-seal svg { width: 28px; height: 28px; }
-      .home-eyebrow { margin-bottom: 10px; font-size: 11px; }
-      #page-chat .empty.home h2 { font-size: 24px; }
     }
   </style>
 </head>
@@ -5240,7 +5452,7 @@
       <div class="composer-wrap">
         <div class="composer">
           <textarea id="composer" rows="1" maxlength="500"
-                    placeholder="有问题，直接问…"></textarea>
+                    placeholder="向言据提问，或输入想查的制度、文档…"></textarea>
           <div class="composer-bar">
             <button class="composer-chip input-settings-chip" id="input-settings-chip" type="button"
                     aria-haspopup="dialog" title="输入设置：资料范围 / 人格">
@@ -6663,9 +6875,10 @@
 
   function emptyState() {
     const wrap = el('div', 'empty home');
-    const seal = el('div', 'home-seal');
-    seal.setAttribute('aria-hidden', 'true');
-    seal.innerHTML =
+    const head = el('div', 'home-head-row');
+    const mark = el('span', 'home-mark');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.innerHTML =
       '<svg class="brand-mark" viewBox="0 0 36 36" fill="none">' +
       '<defs><linearGradient id="yj-mark-home" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">' +
       '<stop offset="0%" style="stop-color:var(--mark-a)"/>' +
@@ -6678,13 +6891,10 @@
       '<path d="M12.5 21.5H19.5" stroke="url(#yj-mark-home)" stroke-width="2.1" stroke-linecap="round" opacity=".68"/>' +
       '<circle cx="24" cy="21.5" r="1.75" style="fill:var(--mark-c)"/>' +
       '</svg>';
-    wrap.appendChild(seal);
-    const eyebrow = el('div', 'home-eyebrow');
-    eyebrow.appendChild(el('span', 'home-eyebrow-dot'));
-    eyebrow.appendChild(el('span', null, '可信知识库 · 逐字引用校验已开启'));
-    wrap.appendChild(eyebrow);
-    wrap.appendChild(el('h2', null, salutation() + '，想查点什么？'));
-    wrap.appendChild(el('p', 'home-sub', '先查资料与三层图谱，每条结论都落锚原文，没覆盖会直说'));
+    head.appendChild(mark);
+    head.appendChild(el('h2', null, salutation() + '，想查点什么？'));
+    wrap.appendChild(head);
+    wrap.appendChild(el('p', 'home-sub', '先查资料与图谱，有依据就带逐字引用，没覆盖会直说'));
     return wrap;
   }
 
@@ -6692,36 +6902,31 @@
     const below = $('#home-below');
     if (!below) return;
     below.replaceChildren();
-    const grid = el('div', 'home-grid');
+    const wrap = el('div', 'home-suggest-wrap');
+    const list = el('div', 'home-suggest');
+    list.appendChild(el('div', 'home-suggest-label', '试试问'));
     [
-      ['i-db', '默认库有哪些资料', '查看内置示例与文档范围', '默认知识库里都有哪些资料？'],
-      ['i-quote', '言据怎么校验引用', '了解逐字核对与拒答机制', '言据是怎么校验引用的？'],
-      ['i-compass', '排一份一周计划', '日常规划 · 每天留两小时', '帮我排一份一周的计划，每天留两小时'],
-      ['i-book', '用简单的话讲复利', '概念解释 · 清晰直观', '用简单的话解释复利是什么']
-    ].forEach(([ico, title, desc, q]) => {
-      const card = el('button', 'home-card home-chip');
-      card.type = 'button';
-      const iconWrap = el('span', 'home-card-ico');
-      iconWrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + ico + '"></use></svg>';
-      card.appendChild(iconWrap);
-      const main = el('span', 'home-card-main');
-      main.appendChild(el('span', 'home-card-title', title));
-      main.appendChild(el('span', 'home-card-desc', desc));
-      card.appendChild(main);
-      card.appendChild(el('span', 'home-card-arr', '→'));
-      card.addEventListener('click', () => askNow(q));
-      grid.appendChild(card);
+      ['默认知识库里都有哪些资料？', '默认知识库里都有哪些资料？'],
+      ['一线城市差旅住宿标准和餐补是多少？', '一线城市差旅住宿标准和餐补是多少？'],
+      ['言据是怎么做逐字引用校验的？', '言据是怎么校验引用的？'],
+      ['帮我排一份一周学习计划，每天留两小时', '帮我排一份一周的计划，每天留两小时']
+    ].forEach(([label, q]) => {
+      const item = el('button', 'home-suggest-item home-chip');
+      item.type = 'button';
+      item.appendChild(el('span', 'home-suggest-ico', '↳'));
+      item.appendChild(el('span', 'home-suggest-text', label));
+      item.addEventListener('click', () => askNow(q));
+      list.appendChild(item);
     });
-    below.appendChild(grid);
+    wrap.appendChild(list);
 
-    const foot = el('div', 'home-foot');
-    foot.appendChild(el('span', null, '默认知识库免登录即可试用'));
-    foot.appendChild(el('span', 'home-foot-dot', '·'));
+    const foot = el('div', 'home-foot-mini');
     const own = el('button', 'link-btn home-own', '导入自己的资料 →');
     own.type = 'button';
     own.addEventListener('click', () => go('library'));
     foot.appendChild(own);
-    below.appendChild(foot);
+    wrap.appendChild(foot);
+    below.appendChild(wrap);
   }
 
   function userMessage(msg) {
