@@ -4783,83 +4783,305 @@
       }
       .auth-card { padding: 24px 20px 20px; border-radius: 14px; }
     }
+
+    /* ---------- v3.3 设计师精雕层（光影穹顶 / Duotone 图标 / 首页微卡 / 极细滚动条） ---------- */
+    /* 1. 全站 6px 极细精致滚动条，彻底告别 Windows 默认粗灰条 */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--line-strong) 65%, transparent) transparent;
+    }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--line-strong) 55%, transparent);
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--muted) 72%, transparent);
+    }
+
+    /* 2. 问答首页展厅级顶光穹顶 + 极淡结构微网格（仅空态首屏顶部柔和渐隐） */
+    #page-chat { position: relative; }
+    #page-chat.is-home::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 420px; pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 68% 72% at 50% -10%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 68%),
+        linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      mask-image: radial-gradient(ellipse 72% 85% at 50% 10%, #000 0%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 72% 85% at 50% 10%, #000 0%, transparent 78%);
+      z-index: 0;
+    }
+    #page-chat.is-home > * { position: relative; z-index: 1; }
+
+    /* 3. 首页图腾微光底座 + 状态眉标 + 亮银渐隐大标题 */
+    .home-seal {
+      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 16px;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--card) 92%, var(--brand) 8%), var(--card));
+      border: 1px solid color-mix(in srgb, var(--line-strong) 85%, transparent);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 8px 28px -8px color-mix(in srgb, var(--brand) 30%, rgba(0, 0, 0, .45));
+      transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s ease;
+    }
+    .home-seal:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+    }
+    .home-seal svg { width: 34px; height: 34px; }
+    .home-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 11px; margin-bottom: 14px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--line) 95%, transparent);
+      background: color-mix(in srgb, var(--card) 82%, transparent);
+      color: var(--muted); font-size: 11.5px; font-weight: 500;
+      box-shadow: var(--shadow-sm);
+    }
+    .home-eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent);
+    }
+    #page-chat .empty.home h2 {
+      font-size: 31px; font-weight: 600; letter-spacing: -.035em; line-height: 1.24;
+      background: linear-gradient(180deg, var(--ink) 25%, color-mix(in srgb, var(--ink) 68%, var(--muted)));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .home-sub { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+
+    /* 4. 输入卡右侧轻提示键帽 + 精致输入质感 */
+    .composer-kbd {
+      margin-left: auto; margin-right: 4px; font-size: 11px; color: var(--muted-soft);
+      display: inline-flex; align-items: center; gap: 4px; user-select: none;
+    }
+    .composer-kbd kbd {
+      padding: 1px 5px; border-radius: 5px; font-family: var(--sans); font-size: 10.5px;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+    }
+    .composer-bar .send { margin-left: 0; }
+    #page-chat .composer-bar .composer-chip + .send { margin-left: auto; }
+
+    /* 5. 首页 2×2 设计师微卡建议网格 */
+    .home-below { max-width: 740px; margin-top: 18px; padding: 0 32px; gap: 16px; }
+    .home-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; width: 100%;
+    }
+    .home-card {
+      position: relative; display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; text-align: left;
+      border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 86%, transparent);
+      box-shadow: var(--shadow-sm); color: var(--ink);
+      transition: border-color .16s ease, background .16s ease, transform .16s cubic-bezier(.22, 1, .36, 1), box-shadow .18s ease;
+    }
+    .home-card:hover {
+      border-color: color-mix(in srgb, var(--brand) 44%, transparent);
+      background: var(--card); transform: translateY(-1.5px);
+      box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .38);
+    }
+    html[data-theme="snow"] .home-card:hover,
+    html[data-theme="light"] .home-card:hover {
+      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, .14);
+    }
+    .home-card-ico {
+      flex: none; width: 32px; height: 32px; border-radius: 9px;
+      display: grid; place-items: center;
+      border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+      background: var(--surface-2); color: var(--brand-light);
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
+    }
+    html[data-theme="snow"] .home-card-ico,
+    html[data-theme="light"] .home-card-ico { color: var(--brand); }
+    .home-card:hover .home-card-ico {
+      background: var(--brand-soft);
+      border-color: color-mix(in srgb, var(--brand) 36%, transparent);
+    }
+    .home-card-ico svg {
+      width: 16px; height: 16px; display: block;
+      fill: none; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .home-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .home-card-title {
+      display: block; font-size: 13px; font-weight: 550; color: var(--ink); line-height: 1.35;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .home-card-desc {
+      display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); line-height: 1.4;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .home-card-arr {
+      flex: none; color: var(--muted-soft); font-size: 13px;
+      opacity: .45; transform: translateX(-2px);
+      transition: opacity .16s ease, transform .16s ease, color .16s ease;
+    }
+    .home-card:hover .home-card-arr {
+      opacity: 1; transform: translateX(1px); color: var(--brand-light);
+    }
+
+    /* 6. 侧栏底部精致状态微卡 + 知识库标签带定制微图标 */
+    .side-foot { border-top: 0; padding-top: 6px; }
+    .side-foot-card {
+      padding: 6px; border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+      background: color-mix(in srgb, var(--card) 58%, transparent);
+    }
+    .side-foot-card .token-btn { padding: 6px 8px; }
+    .side-foot-card .side-note {
+      padding: 4px 8px 3px; font-size: 10.5px; color: var(--muted-soft);
+      border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+      margin-top: 4px;
+    }
+    .app.collapsed .side-foot-card { padding: 0; border: 0; background: transparent; }
+    .kb-tabs button {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .kb-tab-ico {
+      width: 14px; height: 14px; flex: none; display: block;
+      fill: none; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round;
+      color: var(--muted); transition: color .14s ease;
+    }
+    .kb-tabs button:hover .kb-tab-ico { color: var(--ink-2); }
+    .kb-tabs button.active .kb-tab-ico { color: var(--brand-light); }
+    html[data-theme="snow"] .kb-tabs button.active .kb-tab-ico,
+    html[data-theme="light"] .kb-tabs button.active .kb-tab-ico { color: var(--brand); }
+
+    /* 7. 健康体检 KPI 微光顶边与微交互 */
+    .kb-health-kpi {
+      position: relative; overflow: hidden;
+      transition: border-color .16s ease, transform .16s ease;
+    }
+    .kb-health-kpi::before {
+      content: ""; position: absolute; left: 12px; right: 12px; top: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 38%, transparent), transparent);
+      opacity: .75;
+    }
+    .kb-health-kpi:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+
+    @media (max-width: 1024px) {
+      .composer-kbd { display: none; }
+      .composer-bar .send { margin-left: auto; }
+      .kb-health-kpi-val { font-size: 18px; }
+      .home-grid { grid-template-columns: 1fr; gap: 8px; }
+      .home-card { padding: 10px 12px; }
+      .home-seal { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 12px; }
+      .home-seal svg { width: 28px; height: 28px; }
+      .home-eyebrow { margin-bottom: 10px; font-size: 11px; }
+      #page-chat .empty.home h2 { font-size: 24px; }
+    }
   </style>
 </head>
 <body>
 <svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <!-- 言据定制 Duotone（双色调微填色）图标体系 · 24x24 光学网格 -->
   <symbol id="i-sun" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="4"/>
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    <circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".16"/>
+    <path d="M12 2.5v2M12 19.5v2M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42M2.5 12h2M19.5 12h2M5.28 18.72l1.42-1.42M17.3 6.7l1.42-1.42"/>
   </symbol>
   <symbol id="i-chat" viewBox="0 0 24 24">
-    <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/>
+    <path d="M4.5 6.5A3 3 0 0 1 7.5 3.5h9a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H10l-4.2 3.2a.5.5 0 0 1-.8-.4V16.5a3 3 0 0 1-.5-1.6V6.5Z" fill="currentColor" fill-opacity=".13"/>
+    <path d="M8.5 8.5h7M8.5 12h4.5"/>
   </symbol>
-  <symbol id="i-list" viewBox="0 0 24 24">
-    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+  <symbol id="i-db" viewBox="0 0 24 24">
+    <!-- 立体叠页卷宗：取代传统数据库铁桶 -->
+    <path d="M12 3.5 3.5 7.8 12 12.1l8.5-4.3L12 3.5Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M3.5 12.2 12 16.5l8.5-4.3"/>
+    <path d="M3.5 16.4 12 20.7l8.5-4.3"/>
   </symbol>
-  <symbol id="i-book" viewBox="0 0 24 24">
-    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+  <symbol id="i-grid" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+    <rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18"/>
+    <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+    <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
   </symbol>
   <symbol id="i-pen" viewBox="0 0 24 24">
-    <path d="M12 20h9"/>
-    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    <path d="M15.8 4.2a2.2 2.2 0 0 1 3.1 3.1L8.5 17.7 4 19l1.3-4.5L15.8 4.2Z" fill="currentColor" fill-opacity=".14"/>
+    <path d="M13.5 6.5 16.6 9.6M12.5 20h7.5"/>
+  </symbol>
+  <symbol id="i-board" viewBox="0 0 24 24">
+    <rect x="3.5" y="4" width="4.8" height="16" rx="1.6" fill="currentColor" fill-opacity=".16"/>
+    <rect x="10.1" y="4" width="4.8" height="11.5" rx="1.6"/>
+    <rect x="16.7" y="4" width="3.8" height="7.5" rx="1.4"/>
+  </symbol>
+  <symbol id="i-list" viewBox="0 0 24 24">
+    <path d="M8.5 6.5h11.5M8.5 12h11.5M8.5 17.5h11.5"/>
+    <circle cx="4.5" cy="6.5" r="1.2" fill="currentColor"/>
+    <circle cx="4.5" cy="12" r="1.2" fill="currentColor"/>
+    <circle cx="4.5" cy="17.5" r="1.2" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v16H7a2.5 2.5 0 0 0-2.5 2.5V5.5Z" fill="currentColor" fill-opacity=".13"/>
+    <path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5M9 7.5h6.5M9 11h4.5"/>
   </symbol>
   <symbol id="i-file" viewBox="0 0 24 24">
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
-    <path d="M14 2v6h6M8 13h8M8 17h6"/>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" fill="currentColor" fill-opacity=".12"/>
+    <path d="M14 3v5h5M9 13h6M9 16.5h4"/>
   </symbol>
   <symbol id="i-slide" viewBox="0 0 24 24">
-    <rect x="2" y="3" width="20" height="14" rx="2"/>
-    <path d="M8 21h8M12 17v4M7 8h6M7 12h10"/>
+    <rect x="2.5" y="3.5" width="19" height="13.5" rx="2.2" fill="currentColor" fill-opacity=".13"/>
+    <path d="M8 21h8M12 17v4M7 8.5h6M7 12h10"/>
   </symbol>
   <symbol id="i-download" viewBox="0 0 24 24">
-    <path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>
+    <path d="M12 3.5v11.5M7.5 10.5 12 15l4.5-4.5M4.5 20.5h15"/>
   </symbol>
   <symbol id="i-chart" viewBox="0 0 24 24">
-    <path d="M3 3v18h18"/>
-    <path d="M7 15v3M12 10v8M17 6v12"/>
+    <path d="M3.5 3.5v17h17"/>
+    <path d="M7.5 14.5v3M12 10v7.5M16.5 6.5v11"/>
   </symbol>
   <symbol id="i-menu" viewBox="0 0 24 24">
     <path d="M4 7h16M4 12h16M4 17h16"/>
   </symbol>
   <symbol id="i-gear" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="3"/>
+    <circle cx="12" cy="12" r="3.1" fill="currentColor" fill-opacity=".18"/>
     <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/>
   </symbol>
   <symbol id="i-route" viewBox="0 0 24 24">
     <path d="M6 19h6a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h9"/>
-    <circle cx="6" cy="19" r="2"/>
-    <circle cx="20" cy="5" r="2"/>
-  </symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="7" height="7" rx="1.6"/>
-    <rect x="14" y="3" width="7" height="7" rx="1.6"/>
-    <rect x="3" y="14" width="7" height="7" rx="1.6"/>
-    <rect x="14" y="14" width="7" height="7" rx="1.6"/>
+    <circle cx="6" cy="19" r="2.1" fill="currentColor" fill-opacity=".2"/>
+    <circle cx="20" cy="5" r="2.1" fill="currentColor" fill-opacity=".2"/>
   </symbol>
   <symbol id="i-users" viewBox="0 0 24 24">
     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
+    <circle cx="9" cy="7" r="3.8" fill="currentColor" fill-opacity=".16"/>
     <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
   </symbol>
-  <symbol id="i-board" viewBox="0 0 24 24">
-    <rect x="3" y="4" width="5" height="16" rx="1.6"/>
-    <rect x="10.5" y="4" width="5" height="11" rx="1.6"/>
-    <rect x="18" y="4" width="3" height="7" rx="1.4"/>
-  </symbol>
   <symbol id="i-key" viewBox="0 0 24 24">
-    <circle cx="8" cy="15" r="4"/>
+    <circle cx="8" cy="15" r="4" fill="currentColor" fill-opacity=".16"/>
     <path d="M10.8 12.2 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>
   </symbol>
   <symbol id="i-tool" viewBox="0 0 24 24">
-    <path d="M9 3v6M15 3v6M7 9h10v3a5 5 0 0 1-10 0z"/>
-    <path d="M12 17v4"/>
+    <path d="M9 3.5v5.5M15 3.5v5.5M7 9h10v3a5 5 0 0 1-10 0z" fill="currentColor" fill-opacity=".14"/>
+    <path d="M12 17v3.5"/>
   </symbol>
-  <symbol id="i-db" viewBox="0 0 24 24">
-    <ellipse cx="12" cy="5.5" rx="8" ry="3"/>
-    <path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13"/>
-    <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+  <!-- 知识库工作台与首页微卡专属定制图标 -->
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="10.8" cy="10.8" r="6.5" fill="currentColor" fill-opacity=".13"/>
+    <path d="M15.8 15.8 20.5 20.5"/>
+  </symbol>
+  <symbol id="i-graph" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity=".22"/>
+    <circle cx="5.5" cy="6.5" r="2.2"/>
+    <circle cx="18.8" cy="7" r="2.2"/>
+    <circle cx="6.2" cy="18.2" r="2.2"/>
+    <circle cx="18.2" cy="17.8" r="2.2"/>
+    <path d="M7.4 8l2.5 2.1M16.8 8.3l-2.6 2M8 16.5l2.2-2.4M16.3 16.2l-2.2-2.2"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 3 4.5 6.2v5.4c0 4.6 3.2 8.4 7.5 9.6 4.3-1.2 7.5-5 7.5-9.6V6.2L12 3Z" fill="currentColor" fill-opacity=".14"/>
+    <path d="m8.8 12.1 2.2 2.2 4.4-4.6"/>
+  </symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24">
+    <path d="M3 12h4.2l2.3-5.8 4.2 11.6 2.5-5.8H21"/>
+  </symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24">
+    <path d="M10.5 6.5H6.5a2 2 0 0 0-2 2v6.5" stroke-width="2"/>
+    <path d="M13.5 17.5h4a2 2 0 0 0 2-2V9" stroke-width="2"/>
+    <path d="M9 11h6M9 14.2h4"/>
+  </symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".1"/>
+    <polygon points="15.4,8.6 13.4,13.4 8.6,15.4 10.6,10.6" fill="currentColor" fill-opacity=".22"/>
   </symbol>
 </svg>
 <div class="auth-gate" id="auth-gate">
@@ -4963,12 +5185,14 @@
       <div class="conv-list" id="conv-list"></div>
     </div>
     <div class="side-foot">
-      <button class="token-btn" id="settings-btn">
-        <span class="dot" id="token-dot"></span>
-        <span id="token-label">未配置口令</span>
-        <span class="token-gear"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"></use></svg></span>
-      </button>
-      <div class="side-note"><span id="side-facts">正在连接知识库…</span><br>资料里没有的，会直说没有</div>
+      <div class="side-foot-card">
+        <button class="token-btn" id="settings-btn">
+          <span class="dot" id="token-dot"></span>
+          <span id="token-label">外观与设置</span>
+          <span class="token-gear"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"></use></svg></span>
+        </button>
+        <div class="side-note"><span id="side-facts">正在连接知识库…</span> · 资料没写会直说</div>
+      </div>
     </div>
   </aside>
   <div class="scrim" id="scrim"></div>
@@ -5008,6 +5232,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"></use></svg>
               <span id="input-settings-mode">设置</span>
             </button>
+            <span class="composer-kbd" aria-hidden="true"><kbd>Enter</kbd> 发送</span>
             <button class="send" id="send" aria-label="发送" title="发送">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
             </button>
@@ -5052,13 +5277,13 @@
           这个知识库对你只读。公司库的写权限由管理员或被指定的成员维护；个人库只有建库人自己能改。
         </div>
         <div class="kb-tabs" id="kb-tabs">
-          <button type="button" data-kb-tab="docs" class="active">资料</button>
-          <button type="button" data-kb-tab="search">检索测试</button>
-          <button type="button" data-kb-tab="wiki">Wiki</button>
-          <button type="button" data-kb-tab="graph">知识图谱</button>
-          <button type="button" data-kb-tab="health">健康体检</button>
-          <button type="button" data-kb-tab="activity">动态</button>
-          <button type="button" data-kb-tab="settings">设置</button>
+          <button type="button" data-kb-tab="docs" class="active"><svg class="kb-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"></use></svg><span>资料</span></button>
+          <button type="button" data-kb-tab="search"><svg class="kb-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg><span>检索测试</span></button>
+          <button type="button" data-kb-tab="wiki"><svg class="kb-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"></use></svg><span>Wiki</span></button>
+          <button type="button" data-kb-tab="graph"><svg class="kb-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-graph"></use></svg><span>知识图谱</span></button>
+          <button type="button" data-kb-tab="health"><svg class="kb-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg><span>健康体检</span></button>
+          <button type="button" data-kb-tab="activity"><svg class="kb-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pulse"></use></svg><span>动态</span></button>
+          <button type="button" data-kb-tab="settings"><svg class="kb-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"></use></svg><span>设置</span></button>
         </div>
         <div class="kb-pane" data-kb-pane="docs">
         <div class="kb-tree-head">
@@ -6439,8 +6664,12 @@
       '<circle cx="24" cy="21.5" r="1.75" style="fill:var(--mark-c)"/>' +
       '</svg>';
     wrap.appendChild(seal);
+    const eyebrow = el('div', 'home-eyebrow');
+    eyebrow.appendChild(el('span', 'home-eyebrow-dot'));
+    eyebrow.appendChild(el('span', null, '可信知识库 · 逐字引用校验已开启'));
+    wrap.appendChild(eyebrow);
     wrap.appendChild(el('h2', null, salutation() + '，想查点什么？'));
-    wrap.appendChild(el('p', 'home-sub', '先查知识库，有依据才带逐字引用，资料没写会直说'));
+    wrap.appendChild(el('p', 'home-sub', '先查资料与三层图谱，每条结论都落锚原文，没覆盖会直说'));
     return wrap;
   }
 
@@ -6448,22 +6677,30 @@
     const below = $('#home-below');
     if (!below) return;
     below.replaceChildren();
-    const prompts = el('div', 'home-prompts');
+    const grid = el('div', 'home-grid');
     [
-      ['默认库有哪些资料', '默认知识库里都有哪些资料？'],
-      ['言据怎么校验引用', '言据是怎么校验引用的？'],
-      ['排一周计划', '帮我排一份一周的计划，每天留两小时'],
-      ['复利是什么', '用简单的话解释复利是什么']
-    ].forEach(([label, q]) => {
-      const b = el('button', 'home-chip', label);
-      b.type = 'button';
-      b.addEventListener('click', () => askNow(q));
-      prompts.appendChild(b);
+      ['i-db', '默认库有哪些资料', '查看内置示例与文档范围', '默认知识库里都有哪些资料？'],
+      ['i-quote', '言据怎么校验引用', '了解逐字核对与拒答机制', '言据是怎么校验引用的？'],
+      ['i-compass', '排一份一周计划', '日常规划 · 每天留两小时', '帮我排一份一周的计划，每天留两小时'],
+      ['i-book', '用简单的话讲复利', '概念解释 · 清晰直观', '用简单的话解释复利是什么']
+    ].forEach(([ico, title, desc, q]) => {
+      const card = el('button', 'home-card home-chip');
+      card.type = 'button';
+      const iconWrap = el('span', 'home-card-ico');
+      iconWrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + ico + '"></use></svg>';
+      card.appendChild(iconWrap);
+      const main = el('span', 'home-card-main');
+      main.appendChild(el('span', 'home-card-title', title));
+      main.appendChild(el('span', 'home-card-desc', desc));
+      card.appendChild(main);
+      card.appendChild(el('span', 'home-card-arr', '→'));
+      card.addEventListener('click', () => askNow(q));
+      grid.appendChild(card);
     });
-    below.appendChild(prompts);
+    below.appendChild(grid);
 
     const foot = el('div', 'home-foot');
-    foot.appendChild(el('span', null, '默认知识库可直接试用'));
+    foot.appendChild(el('span', null, '默认知识库免登录即可试用'));
     foot.appendChild(el('span', 'home-foot-dot', '·'));
     const own = el('button', 'link-btn home-own', '导入自己的资料 →');
     own.type = 'button';
@@ -7504,6 +7741,7 @@
     state.kbTab = tab;
     $$('#kb-tabs [data-kb-tab]').forEach(b =>
       b.classList.toggle('active', b.dataset.kbTab === tab));
+    revealActiveTab($('#kb-tabs'));
     $$('.kb-pane').forEach(p =>
       p.hidden = p.dataset.kbPane !== tab);
     if (tab === 'activity' && state.kbCurrent) loadKbActivity(state.kbCurrent);
