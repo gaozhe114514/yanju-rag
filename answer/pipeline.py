@@ -30,6 +30,7 @@ class AnswerResult:
     attempts: int = 0
     errors: List[str] = field(default_factory=list)
     timings: Dict[str, int] = field(default_factory=dict)
+    evidence_path: Dict = field(default_factory=dict)
 
 
 class AnswerPipeline:
@@ -42,6 +43,20 @@ class AnswerPipeline:
         self.retry = retry
         # 统一按资料库文档回答（保留字段给旧调用方传 doc）
         self.prompt_mode = prompt_mode
+        self._last_evidence_path: Dict = {}
+
+    def _expand_graph(self, query: str, hits):
+        """利用知识库已构建的 Wiki/实体图谱做 1–2 跳跨文档证据展开。"""
+        expander = getattr(self.searcher, "graph_expand", None)
+        if not callable(expander) or not hits:
+            return list(hits), {}
+        try:
+            exp = expander(query, hits)
+        except Exception:
+            return list(hits), {}
+        if exp and getattr(exp, "extra_hits", None):
+            return list(exp.hits), dict(exp.evidence_path or {})
+        return list(hits), {}
 
     def _prepare(self, query: str, hits):
         """按问题类型准备交给模型的上下文。
@@ -82,7 +97,9 @@ class AnswerPipeline:
             # 进料时抽好的结构化表格跟着检索器走；没有就退回从正文数
             return context, table_stats(
                 focus, query, tables=getattr(self.searcher, "doc_tables", None))
-        return self._with_neighbors(hits, chunks), None
+        expanded_hits, evidence_path = self._expand_graph(query, hits)
+        self._last_evidence_path = evidence_path
+        return self._with_neighbors(expanded_hits, chunks), None
 
     def prepare(self, query: str, hits):
         """给 Agent 层复用的上下文准备（相邻片段 / 全表统计），行为与主链路一致。"""
@@ -146,12 +163,16 @@ class AnswerPipeline:
 
         def done(res: AnswerResult) -> AnswerResult:
             res.timings = {**timings, **spent}
+            if not res.evidence_path and evidence_path:
+                res.evidence_path = dict(evidence_path)
             return res
 
+        evidence_path: Dict = {}
         if decision.refuse:
             return done(AnswerResult(True, reason=decision.reason, hits=hits))
 
         context, stats = self._prepare(query, hits)
+        evidence_path = dict(self._last_evidence_path or {})
         stats_text = stats.text if stats else ""
         messages = build_messages(query, context, style, self.prompt_mode,
                                   stats_text)
@@ -235,8 +256,12 @@ class AnswerPipeline:
         yield {"type": "status", "stage": "gate", "hits": len(hits),
                "refuse": bool(decision.refuse)}
 
+        evidence_path: Dict = {}
+
         def done(res: AnswerResult) -> AnswerResult:
             res.timings = timings
+            if not res.evidence_path and evidence_path:
+                res.evidence_path = dict(evidence_path)
             return res
 
         if decision.refuse:
@@ -245,6 +270,7 @@ class AnswerPipeline:
             return
 
         context, stats = self._prepare(query, hits)
+        evidence_path = dict(self._last_evidence_path or {})
         stats_text = stats.text if stats else ""
         messages = build_messages(query, context, style, self.prompt_mode,
                                   stats_text)

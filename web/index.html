@@ -4590,8 +4590,10 @@
       background: var(--card); border-color: var(--line);
       box-shadow: var(--shadow-sm); color: var(--ink);
     }
-    .kb-tabs { gap: 16px; }
+    .kb-tabs { gap: 16px; overflow-x: auto; scrollbar-width: none; }
+    .kb-tabs::-webkit-scrollbar { display: none; }
     .kb-tabs button {
+      flex: none; white-space: nowrap;
       padding: 8px 2px 10px; font-size: 13.5px;
       transition: color .14s ease, border-color .14s ease;
     }
@@ -4626,6 +4628,102 @@
     html[data-theme="snow"] .kb-graph-toggle.on,
     html[data-theme="light"] .kb-graph-toggle.on {
       color: var(--brand-dark);
+    }
+    /* 图谱多跳证据路径 */
+    .ev-path {
+      margin-top: 8px; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface-2);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .ev-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
+    .ev-label { flex: none; color: var(--muted); font-size: 11px; font-weight: 600; min-width: 58px; }
+    .ev-chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+      border-radius: 7px; border: 1px solid var(--line); background: var(--card);
+      color: var(--ink-2); font-size: 11.5px;
+    }
+    .ev-chip.bridge { border-color: color-mix(in srgb, var(--brand) 36%, transparent); color: var(--brand-light); background: var(--brand-soft); }
+    html[data-theme="snow"] .ev-chip.bridge, html[data-theme="light"] .ev-chip.bridge { color: var(--brand-dark); }
+    .ev-chunk {
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+      transition: border-color .14s ease;
+    }
+    .ev-chunk:hover { border-color: color-mix(in srgb, var(--brand) 48%, transparent); }
+    .ev-chunk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink); }
+    .ev-chunk-via { font-size: 11px; font-weight: 500; color: var(--brand-light); }
+    html[data-theme="snow"] .ev-chunk-via, html[data-theme="light"] .ev-chunk-via { color: var(--brand-dark); }
+    .ev-chunk-snip { margin-top: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+    /* 知识库健康体检中心（冲突并排对照 + 盲区自愈回放 + 快速声明核查） */
+    .kb-health-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kb-health-kpi {
+      padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); box-shadow: var(--shadow-sm);
+    }
+    .kb-health-kpi-val { font-size: 22px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.25; }
+    .kb-health-kpi-val.ok { color: var(--ok); }
+    .kb-health-kpi-val.warn { color: var(--warn); }
+    .kb-health-kpi-val.danger { color: var(--danger); }
+    .kb-health-kpi-label { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+    .kb-health-sec {
+      padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); box-shadow: var(--shadow-sm); margin-bottom: 14px;
+    }
+    .kb-health-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .kb-health-sec-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .kb-health-sec-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .kb-conflict-card {
+      padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--surface-2); margin-bottom: 10px;
+    }
+    .kb-conflict-card:last-child { margin-bottom: 0; }
+    .kb-conflict-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .kb-conflict-badge {
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--warn-surface); color: var(--warn);
+    }
+    .kb-conflict-badge.high { background: var(--danger-surface); color: var(--danger); }
+    .kb-conflict-sum { font-size: 13px; font-weight: 500; color: var(--ink); }
+    .kb-conflict-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .kb-conflict-side {
+      padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px;
+      background: var(--card); text-align: left; width: 100%;
+      transition: border-color .14s ease;
+    }
+    .kb-conflict-side:hover { border-color: color-mix(in srgb, var(--brand) 48%, transparent); }
+    .kb-conflict-doc { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+    .kb-conflict-val { font-size: 11px; color: var(--brand-light); font-weight: 600; }
+    html[data-theme="snow"] .kb-conflict-val, html[data-theme="light"] .kb-conflict-val { color: var(--brand-dark); }
+    .kb-conflict-quote { margin-top: 6px; font-size: 12px; line-height: 1.65; color: var(--ink-2); }
+    .kb-gap-item {
+      padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--surface-2); margin-bottom: 8px;
+    }
+    .kb-gap-top { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+    .kb-gap-q { font-size: 13px; font-weight: 500; color: var(--ink); }
+    .kb-gap-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .kb-gap-res {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--card); font-size: 12px; line-height: 1.6; color: var(--ink-2);
+    }
+    .kb-gap-res.healed { border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: var(--ok-surface); color: var(--ok); }
+    .kb-claim-bar { display: flex; gap: 8px; }
+    .kb-claim-bar input {
+      flex: 1; min-width: 0; height: 36px; padding: 6px 11px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 13px;
+    }
+    .kb-claim-res {
+      margin-top: 10px; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--line); background: var(--surface-2); font-size: 12.5px; line-height: 1.65;
+    }
+    .kb-claim-verdict { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-right: 8px; }
+    .kb-claim-verdict.supported { background: var(--ok-surface); color: var(--ok); }
+    .kb-claim-verdict.contradicted { background: var(--danger-surface); color: var(--danger); }
+    .kb-claim-verdict.unsupported { background: var(--warn-surface); color: var(--warn); }
+    @media (max-width: 1024px) {
+      .kb-health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kb-conflict-cols { grid-template-columns: 1fr; }
     }
 
     /* 设置页精修 */
@@ -4958,6 +5056,7 @@
           <button type="button" data-kb-tab="search">检索测试</button>
           <button type="button" data-kb-tab="wiki">Wiki</button>
           <button type="button" data-kb-tab="graph">知识图谱</button>
+          <button type="button" data-kb-tab="health">健康体检</button>
           <button type="button" data-kb-tab="activity">动态</button>
           <button type="button" data-kb-tab="settings">设置</button>
         </div>
@@ -5039,6 +5138,9 @@
         </div>
         <div class="kb-pane" data-kb-pane="graph" hidden>
           <div id="kb-graph-root"></div>
+        </div>
+        <div class="kb-pane" data-kb-pane="health" hidden>
+          <div id="kb-health-root"></div>
         </div>
         <div class="kb-pane" data-kb-pane="activity" hidden>
           <div class="kb-activity-head">
@@ -6667,6 +6769,50 @@
       meta.appendChild(det);
     }
 
+    if (data.evidence_path && data.evidence_path.used) {
+      const ep = data.evidence_path;
+      const det = el('details', 'mini-det');
+      det.appendChild(el('summary', null,
+        '证据路径 · ' + (ep.hops || 2) + ' 跳'));
+      const box = el('div', 'ev-path');
+      if ((ep.seed_docs || []).length) {
+        const row = el('div', 'ev-row');
+        row.appendChild(el('span', 'ev-label', '第 1 跳命中'));
+        ep.seed_docs.forEach(t => row.appendChild(el('span', 'ev-chip', t)));
+        box.appendChild(row);
+      }
+      if ((ep.bridges || []).length) {
+        const row = el('div', 'ev-row');
+        row.appendChild(el('span', 'ev-label', '图谱桥梁'));
+        ep.bridges.forEach(b => row.appendChild(el('span', 'ev-chip bridge',
+          (b.kind === 'wiki' ? 'Wiki · ' : '实体 · ') + (b.name || ''))));
+        box.appendChild(row);
+      }
+      if ((ep.expanded_chunks || []).length) {
+        const row = el('div', 'ev-row');
+        row.appendChild(el('span', 'ev-label', '第 2 跳补充'));
+        box.appendChild(row);
+        ep.expanded_chunks.forEach(ec => {
+          const btn = el('button', 'ev-chunk');
+          btn.type = 'button';
+          const h = el('div', 'ev-chunk-head');
+          h.appendChild(el('span', null, ec.title || ec.chunk_id || '原文片段'));
+          h.appendChild(el('span', 'ev-chunk-via', '经由 ' + (ec.via || '知识图谱')));
+          btn.appendChild(h);
+          if (ec.snippet) btn.appendChild(el('div', 'ev-chunk-snip', ec.snippet));
+          btn.addEventListener('click', () => openDocSource({
+            chunk_id: ec.chunk_id,
+            quote: ec.snippet ? ec.snippet.replace(/…$/, '') : '',
+            source_ref: ec.source_ref || {},
+            collection: data.collection || ''
+          }, data.collection));
+          box.appendChild(btn);
+        });
+      }
+      det.appendChild(box);
+      meta.appendChild(det);
+    }
+
     if (data.trace && data.trace.steps && data.trace.steps.length) {
       const det = el('details', 'mini-det');
       det.appendChild(el('summary', null, '执行过程'));
@@ -7354,7 +7500,7 @@
   }
 
   function setKbTab(tab) {
-    if (['docs', 'search', 'wiki', 'graph', 'activity', 'settings'].indexOf(tab) < 0) tab = 'docs';
+    if (['docs', 'search', 'wiki', 'graph', 'health', 'activity', 'settings'].indexOf(tab) < 0) tab = 'docs';
     state.kbTab = tab;
     $$('#kb-tabs [data-kb-tab]').forEach(b =>
       b.classList.toggle('active', b.dataset.kbTab === tab));
@@ -7363,6 +7509,7 @@
     if (tab === 'activity' && state.kbCurrent) loadKbActivity(state.kbCurrent);
     if (tab === 'wiki' && state.kbCurrent) loadKbWiki(state.kbCurrent);
     if (tab === 'graph' && state.kbCurrent) loadKbGraph(state.kbCurrent);
+    if (tab === 'health' && state.kbCurrent) loadKbHealth(state.kbCurrent);
   }
 
   /* ---------- 文件夹树 ---------- */
@@ -8613,6 +8760,192 @@
     drawWikiGraph(wrap, c, data, {width: 1040, height: 640}, {showDocs: true, fullscreen: true});
   }
 
+  function loadKbHealth(c) {
+    const root = $('#kb-health-root');
+    if (!root || !c) return;
+    root.replaceChildren(el('div', 'chunk-note', '正在执行知识库健康体检（冲突侦测与盲区聚类）…'));
+    api('/collections/' + encodeURIComponent(c.id) + '/health').then(data => {
+      root.replaceChildren();
+      // 1. 顶部四格健康指标
+      const kpis = el('div', 'kb-health-grid');
+      const addKpi = (val, label, cls) => {
+        const card = el('div', 'kb-health-kpi');
+        card.appendChild(el('div', 'kb-health-kpi-val' + (cls ? ' ' + cls : ''), String(val)));
+        card.appendChild(el('div', 'kb-health-kpi-label', label));
+        kpis.appendChild(card);
+      };
+      const score = Number(data.score || 0);
+      addKpi(score + ' 分', '知识库健康分', score >= 85 ? 'ok' : (score >= 60 ? 'warn' : 'danger'));
+      addKpi(data.conflict_count || 0, '跨文档疑似冲突', (data.conflict_count || 0) ? 'danger' : 'ok');
+      addKpi(data.gap_count || 0, '待补知识盲区', (data.gap_count || 0) ? 'warn' : 'ok');
+      addKpi((data.documents || 0) + ' 篇 / ' + (data.entities || 0) + ' 实体', '资料与图谱规模', '');
+      root.appendChild(kpis);
+
+      // 2. 快速声明核查（与 MCP verify_claim 同源）
+      const claimSec = el('div', 'kb-health-sec');
+      const ch = el('div', 'kb-health-sec-head');
+      const chL = el('div');
+      chL.appendChild(el('div', 'kb-health-sec-title', '声明事实核查（verify_claim）'));
+      chL.appendChild(el('div', 'kb-health-sec-sub',
+        '粘贴任意一句话或 AI 生成的结论，对照本库逐字原文检查是「有据支持 / 与原文冲突 / 资料未覆盖」。'));
+      ch.appendChild(chL);
+      claimSec.appendChild(ch);
+
+      const bar = el('div', 'kb-claim-bar');
+      const inp = el('input');
+      inp.type = 'text';
+      inp.placeholder = '例如：默认知识库免登录即可使用，共有 6 篇示例资料';
+      const btn = el('button', 'primary', '核查');
+      btn.type = 'button';
+      bar.appendChild(inp);
+      bar.appendChild(btn);
+      claimSec.appendChild(bar);
+      const claimOut = el('div', 'kb-claim-res');
+      claimOut.hidden = true;
+      claimSec.appendChild(claimOut);
+
+      const runVerify = () => {
+        const claim = inp.value.trim();
+        if (claim.length < 4) { toast('请输入至少 4 个字的声明', 'err'); return; }
+        btn.disabled = true;
+        claimOut.hidden = false;
+        claimOut.replaceChildren(el('span', null, '正在对照原文核查…'));
+        api('/verify-claim', {method: 'POST', body: {claim, collection: c.id}}).then(res => {
+          btn.disabled = false;
+          claimOut.replaceChildren();
+          const vmap = {supported: '有据支持', contradicted: '与原文冲突', unsupported: '资料未覆盖'};
+          claimOut.appendChild(el('span', 'kb-claim-verdict ' + (res.verdict || 'unsupported'),
+            vmap[res.verdict] || '未覆盖'));
+          claimOut.appendChild(el('span', null, res.reason || ''));
+          if ((res.evidence || []).length) {
+            const ev = res.evidence[0];
+            const q = el('div', 'kb-conflict-quote',
+              '出处《' + (ev.document_title || '资料') + '》：“' + (ev.quote || '') + '”');
+            claimOut.appendChild(q);
+          }
+        }).catch(err => {
+          btn.disabled = false;
+          claimOut.textContent = '核查失败：' + err.message;
+        });
+      };
+      btn.addEventListener('click', runVerify);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runVerify(); } });
+      root.appendChild(claimSec);
+
+      // 3. 跨文档冲突侦测
+      const cfSec = el('div', 'kb-health-sec');
+      const cfHead = el('div', 'kb-health-sec-head');
+      const cfL = el('div');
+      cfL.appendChild(el('div', 'kb-health-sec-title', '跨文档冲突侦测'));
+      cfL.appendChild(el('div', 'kb-health-sec-sub',
+        '基于共享实体与主题自动比对不同文档的定量标准与规则表述，点击任意一侧可展开原文对照。'));
+      const refreshBtn = el('button', 'row-btn', '重新扫描');
+      refreshBtn.type = 'button';
+      refreshBtn.addEventListener('click', () => loadKbHealth(c));
+      cfHead.appendChild(cfL);
+      cfHead.appendChild(refreshBtn);
+      cfSec.appendChild(cfHead);
+
+      const conflicts = data.conflicts || [];
+      if (!conflicts.length) {
+        cfSec.appendChild(el('div', 'empty-panel',
+          '暂未发现跨文档定量标准或规则极性冲突。上传新旧版本制度或补充通知后，会自动在此提示差异。'));
+      } else {
+        conflicts.forEach(cf => {
+          const item = el('div', 'kb-conflict-card');
+          const top = el('div', 'kb-conflict-top');
+          top.appendChild(el('span', 'kb-conflict-badge' + (cf.severity === 'high' ? ' high' : ''),
+            cf.kind === 'numeric' ? '数值冲突' : '规则冲突'));
+          top.appendChild(el('span', 'kb-conflict-sum', cf.summary || ''));
+          item.appendChild(top);
+          const cols = el('div', 'kb-conflict-cols');
+          [cf.left, cf.right].forEach(side => {
+            if (!side) return;
+            const sb = el('button', 'kb-conflict-side');
+            sb.type = 'button';
+            const dh = el('div', 'kb-conflict-doc');
+            dh.appendChild(el('span', null, side.document_title || '资料'));
+            if (side.value) dh.appendChild(el('span', 'kb-conflict-val', side.value));
+            sb.appendChild(dh);
+            sb.appendChild(el('div', 'kb-conflict-quote', '“' + (side.quote || '') + '”'));
+            sb.addEventListener('click', () => openDocSource({
+              chunk_id: side.chunk_id,
+              quote: side.quote || '',
+              source_ref: {document_id: side.document_id, document_title: side.document_title},
+              collection: c.id
+            }, c.id));
+            cols.appendChild(sb);
+          });
+          item.appendChild(cols);
+          cfSec.appendChild(item);
+        });
+      }
+      root.appendChild(cfSec);
+
+      // 4. 知识盲区聚类与一键回放自愈
+      const gapSec = el('div', 'kb-health-sec');
+      const gHead = el('div', 'kb-health-sec-head');
+      const gL = el('div');
+      gL.appendChild(el('div', 'kb-health-sec-title', '知识盲区与自愈回放'));
+      gL.appendChild(el('div', 'kb-health-sec-sub',
+        '汇总历史未覆盖的提问；补完资料后点「回放验证」，立即检验是否已给出逐字引用。'));
+      gHead.appendChild(gL);
+      gapSec.appendChild(gHead);
+
+      const gaps = data.gap_clusters || [];
+      if (!gaps.length) {
+        gapSec.appendChild(el('div', 'empty-panel',
+          '最近 30 天还没有需要补齐的知识盲区记录。'));
+      } else {
+        gaps.forEach(g => {
+          const row = el('div', 'kb-gap-item');
+          const top = el('div', 'kb-gap-top');
+          const left = el('div');
+          left.appendChild(el('div', 'kb-gap-q', g.query || ''));
+          left.appendChild(el('div', 'kb-gap-meta',
+            '出现 ' + (g.count || 1) + ' 次 · 原因：' + (g.reason || '资料未覆盖')));
+          const replayBtn = el('button', 'row-btn', '回放验证');
+          replayBtn.type = 'button';
+          top.appendChild(left);
+          top.appendChild(replayBtn);
+          row.appendChild(top);
+          const outBox = el('div', 'kb-gap-res');
+          outBox.hidden = true;
+          row.appendChild(outBox);
+          replayBtn.addEventListener('click', () => {
+            replayBtn.disabled = true;
+            replayBtn.textContent = '验证中…';
+            outBox.hidden = false;
+            outBox.className = 'kb-gap-res';
+            outBox.textContent = '正在当前知识库重新检索并校验逐字引用…';
+            api('/collections/' + encodeURIComponent(c.id) + '/health/replay', {
+              method: 'POST', body: {query: g.query}
+            }).then(res => {
+              replayBtn.disabled = false;
+              replayBtn.textContent = '再次回放';
+              if (res.healed) {
+                outBox.className = 'kb-gap-res healed';
+                outBox.textContent = '已自愈 · 命中 ' + (res.citations || []).length +
+                  ' 条逐字引用：' + (res.answer || '').slice(0, 120);
+              } else {
+                outBox.className = 'kb-gap-res';
+                outBox.textContent = '仍未覆盖（' + (res.reason || '资料不足') + '），可先往本库补充相关文档。';
+              }
+            }).catch(err => {
+              replayBtn.disabled = false;
+              replayBtn.textContent = '回放验证';
+              outBox.textContent = '回放失败：' + err.message;
+            });
+          });
+          gapSec.appendChild(row);
+        });
+      }
+      root.appendChild(gapSec);
+    }).catch(e => {
+      root.replaceChildren(el('div', 'empty-panel', '读取健康体检失败：' + e.message));
+    });
+  }
+
   function loadKbActivity(c) {
     const box = $('#kb-activity-list');
     if (!box || !c) return;
@@ -9163,6 +9496,7 @@
       if (state.kbTab === 'activity') loadKbActivity(c);
       if (state.kbTab === 'wiki') loadKbWiki(c);
       if (state.kbTab === 'graph') loadKbGraph(c);
+      if (state.kbTab === 'health') loadKbHealth(c);
       if (askBtn) askBtn.hidden = false;
       const canWrite = !!c.can_write;
       const canManage = !!c.can_manage;
@@ -12571,8 +12905,35 @@
     const s2 = setSection('外部工具',
       '这一组不默认开启，也不由浏览器临时代码决定：需要服务端明确配置才会出现。' +
       '网页搜索默认走 Bing RSS；有 Tavily / Serper / Bing 的 key 时，在服务器环境变量里配 SEARCH_PROVIDER 与 SEARCH_API_KEY 即可换用。');
+    const mcpCfg = JSON.stringify({
+      mcpServers: {
+        yanju: {command: 'python', args: ['-m', 'mcp_server']}
+      }
+    }, null, 2);
+    const mcpRow = setRow(
+      'MCP 服务（言据可信事实层）',
+      '支持 stdio（python -m mcp_server）与 HTTP（POST /mcp）两种协议，向 Claude Code / Cursor 暴露 ask_verified、verify_claim、search_kb、list_collections、read_wiki、query_graph 六个防幻觉工具。'
+    );
+    const mcpFacts = el('div', 'set-facts');
+    setFact(mcpFacts, '状态', '已内置可用（stdio / HTTP /mcp）');
+    setFact(mcpFacts, '工具', 'ask_verified · verify_claim · search_kb · list_collections · read_wiki · query_graph');
+    mcpRow.main.appendChild(mcpFacts);
+    const copyMcp = el('button', 'ghost', '复制配置');
+    copyMcp.type = 'button';
+    copyMcp.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mcpCfg).then(
+          () => toast('已复制 MCP 配置 JSON'),
+          () => window.prompt('复制以下 MCP 配置', mcpCfg)
+        );
+      } else {
+        window.prompt('复制以下 MCP 配置', mcpCfg);
+      }
+    });
+    mcpRow.ctrl.appendChild(copyMcp);
+    s2.body.appendChild(mcpRow.row);
+
     [
-      ['MCP 服务', '未接入', '要接就得让服务端执行外部进程或访问任意地址，风险和权限边界没定，先不开口子。'],
       ['命令行 / 子代理', '未接入', '本机没有可托管的沙箱；直接跑命令等于把服务器交出去，明确不做。'],
       ['文件读写', '只读资料库', '上传的文件在服务端解析进资料库；不提供写入服务器文件系统的工具。'],
       ['图片理解', '未接入', '需要多模态模型；当前 DeepSeek 通道只收文本，图片可以先上传到资料库再提问。'],

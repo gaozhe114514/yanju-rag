@@ -198,12 +198,24 @@ def gate_node(state: AgentState, deps: AgentDeps, emit: Optional[Emit] = None):
             "timings": _timing(state, "gate", ms),
         }
     context, stats = deps.prepare(query, hits)
+    ev_path = dict(getattr(getattr(deps.prepare, "__self__", None),
+                           "_last_evidence_path", None) or {})
     ms = int((time.time() - t0) * 1000)
+    steps = _steps(state, "拒答判断", ms,
+                   "通过（%d 条候选）" % len(hits))
+    if ev_path.get("used"):
+        extra_n = len(ev_path.get("expanded_chunks") or [])
+        bridges = "、".join(b.get("name", "") for b in (ev_path.get("bridges") or [])[:3] if b.get("name"))
+        steps = steps + [{
+            "name": "图谱多跳",
+            "ms": 0,
+            "detail": "经 %s 跨文档补充 %d 段原文" % (bridges or "实体图谱", extra_n),
+        }]
     return {
         "context": [hit_to_dict(h) for h in context],
         "stats": stats_to_dict(stats),
-        "steps": _steps(state, "拒答判断", ms,
-                        "通过（%d 条候选）" % len(hits)),
+        "evidence_path": ev_path,
+        "steps": steps,
         "timings": _timing(state, "gate", ms),
     }
 

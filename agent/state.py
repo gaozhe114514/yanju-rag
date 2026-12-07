@@ -53,6 +53,7 @@ class AgentState(TypedDict, total=False):
     # gate 节点补充的生成上下文
     context: List[Dict[str, Any]]
     stats: Optional[Dict[str, Any]]
+    evidence_path: Dict[str, Any]
     gate_refused: bool
 
     # 生成 / 校验

@@ -21,6 +21,7 @@ from typing import Dict, List, Optional
 
 from db.store import RevisionConflict, vector_literal
 from retrieval.chunk import Chunk
+from retrieval.graph_rag import expand_with_graph
 from retrieval.rerank import CrossEncoderReranker, LexicalReranker
 from retrieval.search import HybridSearcher, build_searcher
 
@@ -1477,6 +1478,13 @@ class Library:
             reranker=reranker)
         # 结构化表格跟着检索器走：统计类问题不用再从正文里反推行列
         searcher.doc_tables = self._doc_tables(cid)
+        # 挂载三层图谱多跳展开回调：实时读取该库最新 Wiki 与实体，无需重建索引
+        searcher.graph_expand = lambda q, seed_hits, _cid=cid, _chunks=chunks: expand_with_graph(
+            q, seed_hits, _chunks,
+            self.wiki_pages(_cid),
+            self.wiki_entities(_cid),
+            self.wiki_links(_cid),
+        )
         self._searchers[cid] = (version, searcher)
         return searcher
 

@@ -48,6 +48,7 @@ class AgentResult:
     checkpointer: str = "memory"
     timings: Dict[str, int] = field(default_factory=dict)
     latency_ms: int = 0
+    evidence_path: Dict[str, Any] = field(default_factory=dict)
 
 
 def _result_from_state(state: Dict[str, Any], thread_id: str, kind: str,
@@ -80,6 +81,7 @@ def _result_from_state(state: Dict[str, Any], thread_id: str, kind: str,
         checkpointer=kind,
         timings=dict(state.get("timings") or {}),
         latency_ms=int((time.time() - t0) * 1000),
+        evidence_path=dict(state.get("evidence_path") or {}),
     )
 
 

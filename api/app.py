@@ -807,6 +807,7 @@ def _answer_payload(res, t0: float, plan=None, collection: str = "") -> dict:
         "reason": res.reason,
         "gap_detail": gap_detail(res.reason) if res.refused else "",
         "hits": [_hit_payload(h) for h in res.hits],
+        "evidence_path": dict(getattr(res, "evidence_path", None) or {}),
         "attempts": res.attempts,
         "latency_ms": int((time.time() - t0) * 1000),
         "rewritten_query": rewritten,
@@ -840,6 +841,7 @@ def _agent_payload(result, t0: float, query: str = "",
         "reason": result.reason,
         "gap_detail": gap_detail(result.reason) if result.refused else "",
         "hits": [_hit_payload(h) for h in result.hits],
+        "evidence_path": dict(getattr(result, "evidence_path", None) or {}),
         "attempts": result.attempts,
         "latency_ms": int((time.time() - t0) * 1000),
         "rewritten_query": rewritten,
@@ -903,6 +905,7 @@ def _general_payload(res, answer: str, t0: float, plan=None,
         "fallback_reason": res.reason,
         "gap_detail": gap_detail(res.reason),
         "hits": [_hit_payload(h) for h in res.hits],
+        "evidence_path": dict(getattr(res, "evidence_path", None) or {}),
         "attempts": res.attempts,
         "tools": tools or [],
         "latency_ms": int((time.time() - t0) * 1000),
@@ -2959,3 +2962,17 @@ def create_export(req: CreateExportRequest,
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(ROOT / "web" / "index.html")
+
+
+from api.innovations import create_innovations_router as _create_innovations_router  # noqa: E402
+
+app.include_router(_create_innovations_router(
+    get_library=lambda: _state.get("library"),
+    get_pipeline=_pipeline_for,
+    get_gate=lambda: _state.get("gate"),
+    get_default_cid=lambda: str(_state.get("default_collection") or ""),
+    guard_collection=_guard_collection,
+    gap_stats_data=_gap_stats_data,
+    enforce_content=enforce_content,
+    enforce_guard=enforce_guard,
+))
