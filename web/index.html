@@ -4601,6 +4601,32 @@
     }
     .kb-wiki { box-shadow: var(--shadow-sm); }
     .kb-wiki-side { background: var(--surface-2); }
+    /* 独立知识图谱一级工作区：全宽卡片 + 细点阵科技画布 */
+    .kb-graph-card {
+      padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); box-shadow: var(--shadow-sm);
+    }
+    .kb-graph-card .kb-wiki-head {
+      margin-bottom: 12px; padding-bottom: 12px;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    }
+    .kb-graph-card .kb-wiki-graph {
+      padding: 0; min-height: 540px;
+    }
+    .kb-graph-card .kb-graph-wrap svg {
+      border-radius: 10px; border: 1px solid var(--line);
+      background-color: var(--bg);
+      background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 45%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .kb-graph-toggle.on {
+      border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+      background: var(--brand-soft); color: var(--brand-light);
+    }
+    html[data-theme="snow"] .kb-graph-toggle.on,
+    html[data-theme="light"] .kb-graph-toggle.on {
+      color: var(--brand-dark);
+    }
 
     /* 设置页精修 */
     .set-rail { width: 212px; }
@@ -4931,6 +4957,7 @@
           <button type="button" data-kb-tab="docs" class="active">资料</button>
           <button type="button" data-kb-tab="search">检索测试</button>
           <button type="button" data-kb-tab="wiki">Wiki</button>
+          <button type="button" data-kb-tab="graph">知识图谱</button>
           <button type="button" data-kb-tab="activity">动态</button>
           <button type="button" data-kb-tab="settings">设置</button>
         </div>
@@ -4997,10 +5024,6 @@
         <div class="kb-pane" data-kb-pane="wiki" hidden>
           <div class="kb-wiki-top">
             <div class="kb-wiki-crumb" id="kb-wiki-crumb">知识库 / Wiki</div>
-            <div class="kb-seg" id="kb-wiki-views" role="tablist" aria-label="Wiki 视图">
-              <button type="button" data-wiki-view="page" class="active">页面</button>
-              <button type="button" data-wiki-view="graph">图谱</button>
-            </div>
             <button type="button" class="primary" id="kb-wiki-generate">生成 Wiki</button>
           </div>
           <div class="kb-wiki-meta" id="kb-wiki-meta">从资料里整理概念、流程和制度，生成带来源的页面。</div>
@@ -5013,6 +5036,9 @@
             </aside>
             <div class="kb-wiki-main" id="kb-wiki-main"></div>
           </div>
+        </div>
+        <div class="kb-pane" data-kb-pane="graph" hidden>
+          <div id="kb-graph-root"></div>
         </div>
         <div class="kb-pane" data-kb-pane="activity" hidden>
           <div class="kb-activity-head">
@@ -5325,6 +5351,7 @@
     wikiQuery: '',
     wikiOpen: {},
     wikiGraph: null,
+    graphShowDocs: true,
     wikiType: 'all',
     wikiHops: 'all',
     chatCollection: loadJSON(COLLECTION_KEY, '') || '',
@@ -7327,7 +7354,7 @@
   }
 
   function setKbTab(tab) {
-    if (['docs', 'search', 'wiki', 'activity', 'settings'].indexOf(tab) < 0) tab = 'docs';
+    if (['docs', 'search', 'wiki', 'graph', 'activity', 'settings'].indexOf(tab) < 0) tab = 'docs';
     state.kbTab = tab;
     $$('#kb-tabs [data-kb-tab]').forEach(b =>
       b.classList.toggle('active', b.dataset.kbTab === tab));
@@ -7335,6 +7362,7 @@
       p.hidden = p.dataset.kbPane !== tab);
     if (tab === 'activity' && state.kbCurrent) loadKbActivity(state.kbCurrent);
     if (tab === 'wiki' && state.kbCurrent) loadKbWiki(state.kbCurrent);
+    if (tab === 'graph' && state.kbCurrent) loadKbGraph(state.kbCurrent);
   }
 
   /* ---------- 文件夹树 ---------- */
@@ -7665,10 +7693,6 @@
         }
         const gen = $('#kb-wiki-generate');
         if (gen) gen.hidden = !c.can_write;
-        if (state.wikiView === 'graph') {
-          setWikiView('graph');
-          return;
-        }
         renderWikiList(c);
         if (!state.wikiPages.length) {
           state.wikiPage = null;
@@ -8373,7 +8397,12 @@
         ev.stopPropagation();
         if (isDoc) openDocPreview(c, {id: n.id.slice(4), title: n.title});
         else if (isEntity) openWikiEntity(c, n.id);
-        else selectWikiPage(c, n.id);
+        else {
+          closeModal(true);
+          state.wikiPageId = n.id;
+          if (state.kbTab !== 'wiki') setKbTab('wiki');
+          else selectWikiPage(c, n.id);
+        }
       });
       g.addEventListener('mouseenter', () => {
         const near = {};
@@ -8442,39 +8471,73 @@
     svg.addEventListener('pointercancel', stop);
   }
 
-  function renderWikiGraph(c) {
-    state.wikiView = 'graph';
-    $$('#kb-wiki-views [data-wiki-view]').forEach(b =>
-      b.classList.toggle('active', b.dataset.wikiView === 'graph'));
-    renderWikiList(c);
-    const main = $('#kb-wiki-main');
-    if (!main) return;
-    main.replaceChildren(el('div', 'chunk-note', '正在画关系图…'));
+  function loadKbGraph(c) {
+    const root = $('#kb-graph-root');
+    if (!root || !c) return;
+    root.replaceChildren(el('div', 'chunk-note', '正在加载知识图谱…'));
     api('/collections/' + encodeURIComponent(c.id) + '/wiki/graph').then(data => {
       state.wikiGraph = data;
-      main.replaceChildren();
-      const doc = el('div', 'kb-wiki-doc');
+      root.replaceChildren();
+      const nodes = (data && data.nodes) || [];
+      if (!nodes.length) {
+        const empty = el('div', 'empty-panel', c.can_write
+          ? '这个知识库还没有图谱节点。先去「Wiki」生成页面，系统会自动抽取实体并构建三层知识图谱。'
+          : '这个知识库还没有图谱节点。');
+        root.appendChild(empty);
+        if (c.can_write) {
+          const btn = el('button', 'primary', '去生成 Wiki 与图谱');
+          btn.type = 'button';
+          btn.style.marginTop = '12px';
+          btn.addEventListener('click', () => { setKbTab('wiki'); generateKbWiki(c); });
+          root.appendChild(btn);
+        }
+        return;
+      }
+      const card = el('div', 'kb-graph-card');
       const head = el('div', 'kb-wiki-head');
       const headMain = el('div', 'kb-wiki-head-main');
-      headMain.appendChild(el('h2', 'kb-wiki-title', 'Wiki 关系图'));
-      const pageLinks = (data.edges || []).filter(e => e.kind !== 'source').length;
+      headMain.appendChild(el('h2', 'kb-wiki-title', '知识图谱'));
+      const relCount = (data.edges || []).filter(e => e.kind !== 'source').length;
       headMain.appendChild(el('p', 'kb-wiki-sub',
         (data.pages || 0) + ' 个页面 · ' + (data.entities || 0) + ' 个实体 · ' +
-        pageLinks + ' 条关系 · 放大显示可看来源资料'));
+        relCount + ' 条关联 · 点击节点可打开对应页面、实体或原文'));
       head.appendChild(headMain);
+
       const actions = el('div', 'kb-wiki-actions');
-      const expand = el('button', 'row-btn', '放大显示');
+      const toggleDocs = el('button', 'row-btn kb-graph-toggle' + (state.graphShowDocs ? ' on' : ''),
+        state.graphShowDocs ? '隐藏来源资料' : '显示来源资料');
+      toggleDocs.type = 'button';
+      const expand = el('button', 'row-btn', '全屏查看');
+      expand.type = 'button';
       expand.addEventListener('click', () => openWikiGraphModal(c));
+      actions.appendChild(toggleDocs);
       actions.appendChild(expand);
       head.appendChild(actions);
-      doc.appendChild(head);
+      card.appendChild(head);
+
       const host = el('div', 'kb-wiki-graph');
-      doc.appendChild(host);
-      main.appendChild(doc);
-      drawWikiGraph(host, c, data, {width: 860, height: 540}, {showDocs: false});
+      card.appendChild(host);
+      root.appendChild(card);
+
+      const renderCanvas = () => {
+        drawWikiGraph(host, c, data, {width: 1040, height: 560},
+          {showDocs: !!state.graphShowDocs});
+      };
+      toggleDocs.addEventListener('click', () => {
+        state.graphShowDocs = !state.graphShowDocs;
+        toggleDocs.classList.toggle('on', !!state.graphShowDocs);
+        toggleDocs.textContent = state.graphShowDocs ? '隐藏来源资料' : '显示来源资料';
+        renderCanvas();
+      });
+      renderCanvas();
     }).catch(e => {
-      main.replaceChildren(el('div', 'empty-panel', '读取关系图失败：' + e.message));
+      root.replaceChildren(el('div', 'empty-panel', '读取知识图谱失败：' + e.message));
     });
+  }
+
+  function renderWikiGraph(c) {
+    setKbTab('graph');
+    if (c) loadKbGraph(c);
   }
 
   function openWikiEntity(c, entityId) {
@@ -8526,8 +8589,10 @@
           chip.appendChild(el('span', '', '→'));
           chip.appendChild(el('span', '', p.title || '页面'));
           chip.addEventListener('click', () => {
-            closeModal();
-            selectWikiPage(c, p.id);
+            closeModal(true);
+            state.wikiPageId = p.id;
+            if (state.kbTab !== 'wiki') setKbTab('wiki');
+            else selectWikiPage(c, p.id);
           });
           chips.appendChild(chip);
         });
@@ -9097,6 +9162,7 @@
       renderKbFolderTree(c);
       if (state.kbTab === 'activity') loadKbActivity(c);
       if (state.kbTab === 'wiki') loadKbWiki(c);
+      if (state.kbTab === 'graph') loadKbGraph(c);
       if (askBtn) askBtn.hidden = false;
       const canWrite = !!c.can_write;
       const canManage = !!c.can_manage;
