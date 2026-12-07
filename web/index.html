@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#0d0f12">
   <!-- 前端版本写在这里，设置页会拿它和后端 /version 对照 -->
   <meta name="app-version" content="0.86.0">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23b0501e'/%3E%3Crect x='12' y='12' width='72' height='72' rx='16' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='3'/%3E%3Ctext x='48' y='64' text-anchor='middle' font-family='Georgia,Songti%20SC,SimSun,serif' font-size='44' font-weight='700' fill='%23fff'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%237DD3FC'/%3E%3Cstop offset='52%25' stop-color='%2393C5FD'/%3E%3Cstop offset='100%25' stop-color='%23E2C4A8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='8' fill='%230D0F12'/%3E%3Cpath d='M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 14.5H23.5' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M12.5 21.5H19.5' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round' opacity='.72'/%3E%3Ccircle cx='24' cy='21.5' r='1.85' fill='%23E2C4A8'/%3E%3C/svg%3E">
   <title>言据 · 可引用知识库</title>
   <script>
     // 首帧就把主题挂上，避免从默认色闪一下再变色；主脚本里 applyPrefs 会再同步一次。
@@ -44,9 +44,9 @@
         var p = JSON.parse(localStorage.getItem('yanju-prefs-v1') || '{}');
         theme = p && p.theme;
       } catch (e) {}
-      // v3.1 起默认是宣纸奶油（light）；旧值 cream 一律读成 light
+      // v3.2 起默认是冷静石墨（dark）；旧值 cream 一律读成 light
       if (theme === 'cream') theme = 'light';
-      if (['light', 'dark', 'snow', 'glass'].indexOf(theme) < 0) theme = 'light';
+      if (['dark', 'snow', 'light', 'glass'].indexOf(theme) < 0) theme = 'dark';
       root.setAttribute('data-theme', theme);
       // 没登录（也没选「先看看」）时，首帧直接铺登录页，避免主界面闪一下
       var signed = '', skipped = '';
@@ -80,21 +80,22 @@
       --paper: var(--cream); --paper-deep: var(--wash);
       --accent: var(--brand); --accent-soft: var(--brand-soft);
       --pine-soft: var(--wash);
-      --display: "Newsreader", "Lora", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif SC", "Noto Serif CJK SC", "PingFang SC", "Microsoft YaHei UI", Georgia, serif;
+      --mark-a: #b85328; --mark-b: #d07246; --mark-c: #1c1917;
+      --display: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
       --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
       --shadow-sm: 0 1px 2px rgba(28, 25, 23, .04), 0 4px 12px -4px rgba(28, 25, 23, .04);
       --shadow-raised: 0 18px 42px -12px rgba(28, 25, 23, .14), 0 4px 12px -2px rgba(28, 25, 23, .06);
     }
 
-    /* 四套色板：奶油（默认暖纸）/ 深色（暖石墨）/ 雪白（冷白）/ 琉璃（克制暗靛磨砂） */
+    /* 四套色板：石墨（默认方案 A）/ 雪白（方案 A 浅色）/ 奶油（暖纸）/ 琉璃（克制暗靛磨砂） */
     html[data-theme="snow"] {
       color-scheme: light;
-      --bg: #f7f9fc; --card: #ffffff; --pop-bg: #ffffff; --ink: #0f172a; --muted: #606d80;
+      --bg: #ffffff; --card: #ffffff; --pop-bg: #ffffff; --ink: #0f172a; --muted: #64748b;
       --line: #e2e8f0; --brand: #2563eb; --brand-dark: #1d4ed8;
-      --brand-soft: #e8f0fe; --brand-light: #60a5fa;
+      --brand-soft: #eff6ff; --brand-light: #60a5fa;
       --on-brand: #ffffff; --on-ink: #ffffff;
-      --cream: #eff3f8; --muted-surface: #e8eef6; --wash: #e1e9f4;
-      --ink-2: #24324a; --ink-3: #475569; --muted-soft: #758296;
+      --cream: #f8fafc; --muted-surface: #f1f5f9; --wash: #eaf0f8;
+      --ink-2: #1e293b; --ink-3: #475569; --muted-soft: #94a3b8;
       --line-strong: #cbd5e1; --surface-2: #f8fafc;
       --ok: #157347; --ok-surface: #ecfdf3;
       --warn: #9a5b00; --warn-surface: #fffaeb;
@@ -102,26 +103,28 @@
       --info: #2563eb; --info-dark: #1d4ed8;
       --info-surface: #eff6ff; --info-line: #c7d8fb;
       --violet: #7c3aed; --violet-surface: #f5f3ff; --violet-line: #ddd6fe;
+      --mark-a: #1d4ed8; --mark-b: #3b82f6; --mark-c: #b85328;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, .04), 0 4px 12px -4px rgba(15, 23, 42, .04);
       --shadow-raised: 0 18px 42px -12px rgba(15, 23, 42, .12), 0 4px 12px -2px rgba(15, 23, 42, .05);
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #171513; --card: #211e1b; --pop-bg: #272320; --ink: #f4efe8; --muted: #a69e96;
-      --line: #342f2a; --brand: #e08660; --brand-dark: #eea381;
-      --brand-soft: rgba(224, 134, 96, .16); --brand-light: #eb9d79;
-      --on-brand: #1a1512; --on-ink: #1a1512;
-      --cream: #1e1b18; --muted-surface: #282420; --wash: #302b26;
-      --ink-2: #ece6dd; --ink-3: #cfc8bf; --muted-soft: #8e867d;
-      --line-strong: #49423b; --surface-2: #1c1916;
-      --ok: #6fd99a; --ok-surface: #173424;
-      --warn: #f5c264; --warn-surface: #3a2c16;
-      --danger: #ff7b6b; --danger-surface: #3a1e1c;
-      --info: #8fb3ff; --info-dark: #aec7ff;
-      --info-surface: #172641; --info-line: #2b3f63;
-      --violet: #c0a0ff; --violet-surface: #2a2340; --violet-line: #3d3459;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .32);
-      --shadow-raised: 0 18px 46px rgba(0, 0, 0, .48);
+      --bg: #0d0f12; --card: #15181e; --pop-bg: #181c23; --ink: #f1f5f9; --muted: #7c889b;
+      --line: rgba(255, 255, 255, .085); --brand: #3b82f6; --brand-dark: #2563eb;
+      --brand-soft: rgba(59, 130, 246, .14); --brand-light: #60a5fa;
+      --on-brand: #ffffff; --on-ink: #0d0f12;
+      --cream: #111419; --muted-surface: #1a1e26; --wash: rgba(255, 255, 255, .065);
+      --ink-2: #cbd5e1; --ink-3: #94a3b8; --muted-soft: #5e6a7d;
+      --line-strong: rgba(255, 255, 255, .17); --surface-2: #12151b;
+      --ok: #34d399; --ok-surface: rgba(16, 185, 129, .13);
+      --warn: #fbbf24; --warn-surface: rgba(245, 158, 11, .14);
+      --danger: #f87171; --danger-surface: rgba(239, 68, 68, .14);
+      --info: #60a5fa; --info-dark: #93c5fd;
+      --info-surface: rgba(59, 130, 246, .15); --info-line: rgba(96, 165, 250, .32);
+      --violet: #a78bfa; --violet-surface: rgba(167, 139, 250, .15); --violet-line: rgba(167, 139, 250, .3);
+      --mark-a: #7dd3fc; --mark-b: #93c5fd; --mark-c: #e2c4a8;
+      --shadow-sm: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 2px 8px rgba(0, 0, 0, .35);
+      --shadow-raised: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 22px 54px rgba(0, 0, 0, .62);
     }
     html[data-theme="glass"] {
       color-scheme: dark;
@@ -141,6 +144,7 @@
       --info-surface: rgba(59, 130, 246, .16); --info-line: rgba(59, 130, 246, .3);
       --violet: #b99ef8; --violet-surface: rgba(157, 116, 245, .16);
       --violet-line: rgba(157, 116, 245, .3);
+      --mark-a: #a5b4fc; --mark-b: #c4b5fd; --mark-c: #e2c4a8;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
       --shadow-raised: 0 18px 48px rgba(0, 0, 0, .46);
     }
@@ -4335,59 +4339,59 @@
       .toast:not([hidden]) { animation: none !important; }
     }
 
-    /* 侧栏精雕：248px 温润纸感轨道 + 左侧赤陶微标 + 纯白新建按钮 */
+    /* 侧栏精雕：248px 冷静工具轨道 + 无框「直角成据」标志 + 锐利微光按钮 */
     .app { grid-template-columns: 248px minmax(0, 1fr); }
     .sidebar {
       padding: 16px 12px 12px; gap: 10px;
       background: var(--cream);
       border-right: 1px solid var(--line);
     }
-    .brand { padding: 2px 6px 6px; gap: 10px; }
+    .brand { padding: 2px 6px 8px; gap: 9px; }
     .logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(145deg, var(--brand), var(--brand-dark));
-      color: var(--on-brand);
-      box-shadow: 0 2px 6px color-mix(in srgb, var(--brand) 22%, transparent);
+      width: 32px; height: 32px; border-radius: 0;
+      background: transparent; color: var(--ink);
+      box-shadow: none; overflow: visible;
     }
-    .brand h1 { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+    .brand-mark { display: block; width: 100%; height: 100%; }
+    .brand h1 { color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
     .brand p { color: var(--muted); font-size: 11px; margin-top: 1px; }
     .new-chat {
-      height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+      height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px;
       background: var(--card); color: var(--ink); font-size: 13px; font-weight: 500;
       box-shadow: var(--shadow-sm);
       transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .12s ease;
     }
     .new-chat:hover {
       background: var(--card); border-color: var(--line-strong);
-      box-shadow: 0 3px 10px -3px rgba(28, 25, 23, .08); transform: translateY(-.5px);
+      box-shadow: 0 3px 10px -3px rgba(0, 0, 0, .14); transform: translateY(-.5px);
     }
-    .new-chat .new-chat-ico { color: var(--brand); font-weight: 500; }
+    .new-chat .new-chat-ico { color: var(--brand-light); font-weight: 500; }
     .nav { gap: 2px; }
     .nav button {
-      position: relative; height: 35px; padding: 0 10px; gap: 9px; border-radius: 9px;
-      color: var(--ink-3); font-size: 13.5px; font-weight: 450;
+      position: relative; height: 34px; padding: 0 10px; gap: 9px; border-radius: 7px;
+      color: var(--ink-3); font-size: 13px; font-weight: 450;
       transition: background .14s ease, color .14s ease;
     }
-    .nav button:hover { background: color-mix(in srgb, var(--wash) 62%, transparent); color: var(--ink); }
+    .nav button:hover { background: color-mix(in srgb, var(--wash) 75%, transparent); color: var(--ink); }
     .nav button.active { background: var(--wash); color: var(--ink); font-weight: 600; }
     .nav button.active::before {
-      content: ""; position: absolute; left: 2px; top: 8px; bottom: 8px; width: 2.5px;
-      border-radius: 99px; background: var(--brand);
+      content: ""; position: absolute; left: 2px; top: 8px; bottom: 8px; width: 2px;
+      border-radius: 99px; background: var(--brand-light);
     }
     .nav button .nav-ico { color: var(--muted); transition: color .14s ease; }
     .nav button:hover .nav-ico { color: var(--ink-2); }
-    .nav button.active .nav-ico { color: var(--brand); }
+    .nav button.active .nav-ico { color: var(--brand-light); }
     .app.collapsed .nav button.active::before { left: 3px; }
-    .conv-item { border-radius: 8px; transition: background .12s ease, color .12s ease; }
-    .side-foot { border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent); padding-top: 10px; }
+    .conv-item { border-radius: 7px; transition: background .12s ease, color .12s ease; }
+    .side-foot { border-top: 1px solid color-mix(in srgb, var(--line) 85%, transparent); padding-top: 10px; }
     .token-btn {
-      border-radius: 9px; padding: 7px 9px;
+      border-radius: 8px; padding: 7px 9px;
       transition: background .14s ease, color .14s ease;
     }
-    .token-btn:hover { background: color-mix(in srgb, var(--wash) 70%, transparent); color: var(--ink); }
+    .token-btn:hover { background: color-mix(in srgb, var(--wash) 75%, transparent); color: var(--ink); }
     .side-note { font-size: 11px; color: var(--muted-soft); line-height: 1.55; padding: 4px 9px 2px; }
 
-    /* 问答首页空态：问候 + 一体式编辑大输入卡 + 建议胶囊，黄金居中聚拢 */
+    /* 问答首页空态：无框直角成据标志 + 问候 + 一体式输入卡 + 建议项，黄金居中聚拢 */
     #page-chat {
       background: var(--bg);
     }
@@ -4413,36 +4417,39 @@
       align-items: center;
     }
     .home-seal {
-      width: 40px; height: 40px; border-radius: 12px; margin: 0 auto 14px;
+      width: 48px; height: 48px; border-radius: 0; margin: 0 auto 14px;
       display: grid; place-items: center;
-      background: var(--brand-soft); color: var(--brand);
-      border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
-      font: 600 19px/1 var(--display);
+      background: transparent; border: 0;
     }
+    .home-seal svg { width: 46px; height: 46px; display: block; }
     #page-chat .empty.home h2 {
       margin: 0; color: var(--ink);
-      font: 600 30px/1.32 var(--display); letter-spacing: -.025em;
+      font: 600 28px/1.3 var(--sans); letter-spacing: -.03em;
     }
     .home-sub {
       margin: 9px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.6;
     }
 
-    /* 一体式纯白大输入卡（空态与对话态统一质感） */
+    /* 一体式精密输入卡（方案 A：14px 利落圆角 + 顶边微光） */
     #page-chat .composer-wrap {
       padding: 12px 36px 20px;
       transition: padding .22s cubic-bezier(.22, 1, .36, 1);
     }
     #page-chat .composer {
       max-width: 740px; margin: 0 auto;
-      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
       padding: 12px 14px 10px 16px;
-      box-shadow: 0 2px 6px rgba(28, 25, 23, .03), 0 12px 30px -14px rgba(28, 25, 23, .12);
+      box-shadow: var(--shadow-sm), 0 14px 36px -16px rgba(0, 0, 0, .26);
       transition: border-color .16s ease, box-shadow .16s ease;
     }
+    html[data-theme="snow"] #page-chat .composer,
+    html[data-theme="light"] #page-chat .composer {
+      box-shadow: 0 2px 6px rgba(15, 23, 42, .04), 0 14px 32px -16px rgba(15, 23, 42, .12);
+    }
     #page-chat .composer:focus-within {
-      border-color: color-mix(in srgb, var(--brand) 48%, transparent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 11%, transparent),
-                  0 14px 32px -14px rgba(28, 25, 23, .14);
+      border-color: color-mix(in srgb, var(--brand) 52%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent),
+                  0 14px 36px -16px rgba(0, 0, 0, .3);
     }
     #page-chat .composer textarea {
       min-height: 44px; max-height: 180px; padding: 4px 2px 8px;
@@ -4452,12 +4459,12 @@
     #page-chat .composer textarea:focus { border: 0 !important; box-shadow: none !important; outline: 0; }
     #page-chat .composer-bar {
       margin-top: 4px; padding: 6px 0 0;
-      border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+      border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
       gap: 8px;
     }
     #page-chat .composer-bar .composer-chip {
-      height: 30px; padding: 0 11px; border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+      height: 29px; padding: 0 11px; border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--line) 95%, transparent);
       background: var(--surface-2); color: var(--ink-3); font-size: 12px;
       transition: border-color .14s ease, background .14s ease, color .14s ease;
     }
@@ -4471,12 +4478,12 @@
       border-color: var(--line-strong); background: var(--wash); color: var(--ink);
     }
     #page-chat .composer-bar .composer-chip.on {
-      background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 28%, transparent);
-      color: var(--brand-dark);
+      background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 32%, transparent);
+      color: var(--brand-light);
     }
-    #page-chat .composer-bar .composer-chip.on svg { color: var(--brand); }
+    #page-chat .composer-bar .composer-chip.on svg { color: var(--brand-light); }
     .composer-bar .send {
-      width: 32px; height: 32px; border-radius: 10px;
+      width: 32px; height: 32px; border-radius: 8px;
       transition: background .14s ease, transform .12s ease;
     }
     .composer-bar .send:hover { transform: translateY(-1px); }
@@ -4485,44 +4492,43 @@
       margin-top: 0; max-width: 720px; justify-content: center; gap: 8px;
     }
     .home-below .home-chip {
-      padding: 7px 14px; border-radius: 999px;
+      padding: 7px 13px; border-radius: 8px;
       background: var(--card); border: 1px solid var(--line); color: var(--ink-2);
-      font-size: 12.5px; box-shadow: 0 1px 2px rgba(28, 25, 23, .03);
-      transition: border-color .14s ease, color .14s ease, transform .12s ease, box-shadow .14s ease;
+      font-size: 12.5px; box-shadow: var(--shadow-sm);
+      transition: border-color .14s ease, color .14s ease, transform .12s ease, background .14s ease;
     }
     .home-below .home-chip:hover {
-      border-color: color-mix(in srgb, var(--brand) 42%, transparent);
-      color: var(--brand-dark); transform: translateY(-1px);
-      box-shadow: 0 4px 12px -4px rgba(28, 25, 23, .1);
+      border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+      color: var(--ink); background: var(--muted-surface); transform: translateY(-1px);
     }
     .home-below .home-foot { margin-top: 2px; font-size: 12px; color: var(--muted); }
 
     /* 对话消息与元信息精雕 */
     #page-chat .messages > .msg { max-width: 740px; margin-left: auto; margin-right: auto; }
     .user-bubble {
-      background: var(--wash); border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-      color: var(--ink); border-radius: 16px 16px 4px 16px;
+      background: var(--wash); border: 1px solid color-mix(in srgb, var(--line) 95%, transparent);
+      color: var(--ink); border-radius: 12px 12px 4px 12px;
       padding: 10px 15px; font-size: 14.5px; line-height: 1.7;
     }
-    #page-chat .answer-text { font-size: 15px; line-height: 1.84; color: var(--ink); }
+    #page-chat .answer-text { font-size: 15px; line-height: 1.82; color: var(--ink); }
     .cite-chip {
-      background: var(--card); border: 1px solid var(--line);
-      box-shadow: 0 1px 2px rgba(28, 25, 23, .03);
+      border-radius: 8px; background: var(--card); border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
       transition: border-color .14s ease, background .14s ease, transform .12s ease;
     }
     .cite-chip:hover {
-      border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+      border-color: color-mix(in srgb, var(--brand) 52%, transparent);
       background: var(--brand-soft); transform: translateY(-1px);
     }
     .msg-meta {
       margin-top: 14px; padding-top: 10px;
-      border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+      border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
       gap: 6px 10px;
     }
     .mini-det > summary {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 9px; border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+      padding: 2px 9px; border-radius: 7px;
+      border: 1px solid color-mix(in srgb, var(--line) 95%, transparent);
       background: var(--surface-2); color: var(--muted); font-size: 11.5px;
       cursor: pointer; transition: border-color .14s ease, color .14s ease, background .14s ease;
     }
@@ -4530,22 +4536,22 @@
       border-color: var(--line-strong); color: var(--ink); background: var(--wash);
     }
     .mini-det[open] > summary {
-      border-color: color-mix(in srgb, var(--brand) 32%, transparent);
-      color: var(--brand-dark); background: var(--brand-soft);
+      border-color: color-mix(in srgb, var(--brand) 38%, transparent);
+      color: var(--brand-light); background: var(--brand-soft);
     }
 
-    /* 右侧滑出「原文对照抽屉」（桌面贴右全高，手机底部抽屉） */
+    /* 右侧滑出「原文对照抽屉」（桌面贴右全高 12px 利落圆角，手机底部抽屉） */
     .modal.is-drawer {
       justify-content: flex-end; align-items: stretch; padding: 0;
-      background: rgba(28, 25, 23, .28);
-      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      background: rgba(8, 10, 14, .46);
+      backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
     }
     .modal.is-drawer .modal-card {
       width: min(560px, 46vw); max-width: 100%; height: 100%; max-height: none;
-      margin: 0; border-radius: 18px 0 0 18px; border-right: 0; border-top: 0; border-bottom: 0;
+      margin: 0; border-radius: 12px 0 0 12px; border-right: 0; border-top: 0; border-bottom: 0;
       display: flex; flex-direction: column;
       background: var(--pop-bg);
-      box-shadow: -14px 0 42px rgba(28, 25, 23, .16);
+      box-shadow: -16px 0 48px rgba(0, 0, 0, .36);
       animation: drawer-in .22s cubic-bezier(.22, 1, .36, 1) both;
     }
     .modal.is-drawer .modal-head {
@@ -4560,25 +4566,26 @@
     }
     .modal.is-drawer .doc-view {
       max-height: none; flex: 1; padding: 16px 18px;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
       font-size: 14px; line-height: 1.85; color: var(--ink-2);
     }
     .doc-view mark {
-      background: color-mix(in srgb, var(--brand) 18%, var(--warn-surface));
+      background: color-mix(in srgb, var(--brand) 22%, transparent);
       color: var(--ink); padding: 1px 3px; border-radius: 4px;
+      border-bottom: 1px solid color-mix(in srgb, var(--brand) 48%, transparent);
       box-decoration-break: clone; -webkit-box-decoration-break: clone;
     }
 
-    /* 知识库工作台降噪：第二侧栏改轻表面，选中态纯白浮卡 */
+    /* 知识库工作台与卡片统一方案 A 利落圆角（12px） */
     .kb-rail {
       width: 234px; background: var(--surface-2);
-      border-right: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+      border-right: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
     }
     .kb-item {
-      border: 1px solid transparent; border-radius: 10px;
+      border: 1px solid transparent; border-radius: 8px;
       transition: background .14s ease, border-color .14s ease, box-shadow .14s ease;
     }
-    .kb-item:hover { background: color-mix(in srgb, var(--wash) 55%, transparent); }
+    .kb-item:hover { background: color-mix(in srgb, var(--wash) 70%, transparent); }
     .kb-item.active {
       background: var(--card); border-color: var(--line);
       box-shadow: var(--shadow-sm); color: var(--ink);
@@ -4589,43 +4596,47 @@
       transition: color .14s ease, border-color .14s ease;
     }
     .kb-tabs button:hover { color: var(--ink); }
-    .kb-wiki {
-      border-radius: 16px; box-shadow: var(--shadow-sm);
+    .kb-wiki, .deck-card, .doc-row, .set-section, .create-card, .create-result {
+      border-radius: 12px;
     }
+    .kb-wiki { box-shadow: var(--shadow-sm); }
     .kb-wiki-side { background: var(--surface-2); }
 
-    /* 设置页精修：更平衡的两栏与圆润卡片 */
+    /* 设置页精修 */
     .set-rail { width: 212px; }
     .set-back {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 5px 10px; border-radius: 999px;
+      padding: 5px 10px; border-radius: 8px;
       border: 1px solid var(--line); background: var(--card);
       color: var(--ink-3); font-size: 12px; text-decoration: none;
       margin-bottom: 12px; width: fit-content;
       transition: border-color .14s ease, color .14s ease;
     }
     .set-back:hover { border-color: var(--line-strong); color: var(--ink); }
-    .set-section {
-      border-color: var(--line); box-shadow: var(--shadow-sm);
-    }
+    .set-section { border-color: var(--line); box-shadow: var(--shadow-sm); }
     .set-theme {
+      border-radius: 12px;
       transition: border-color .16s ease, transform .14s ease, box-shadow .16s ease;
     }
     .set-theme:hover { transform: translateY(-1px); border-color: var(--line-strong); }
 
-    /* 登录首屏编辑卡片质感 */
+    /* 登录首屏精密卡片 + 无框直角成据标志 */
     .auth-gate {
       background:
-        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--brand) 6%, transparent), transparent 52%),
+        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 52%),
         var(--bg);
     }
     .auth-card {
       max-width: 392px; padding: 30px 28px 24px;
-      border: 1px solid var(--line); border-radius: 20px;
+      border: 1px solid var(--line); border-radius: 14px;
       background: var(--card); box-shadow: var(--shadow-raised);
     }
+    .auth-logo {
+      width: 36px; height: 36px; border-radius: 0;
+      background: transparent; color: var(--ink);
+    }
 
-    /* 移动端（≤1024px）适配方案 B 首页、知识库栏、Toast 与底部抽屉 */
+    /* 移动端（≤1024px）适配方案 A 首页、知识库栏、Toast 与底部抽屉 */
     @media (max-width: 1024px) {
       .app { grid-template-columns: 1fr; }
       .kb-rail { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -4634,18 +4645,19 @@
       #page-chat.is-home .messages { padding: 12px 16px 16px; }
       #page-chat.is-home .composer-wrap { padding: 0 16px; }
       .home-below { padding: 0 16px; margin-top: 12px; gap: 10px; }
-      .home-seal { width: 34px; height: 34px; font-size: 16px; margin-bottom: 10px; }
+      .home-seal { width: 40px; height: 40px; margin-bottom: 10px; }
+      .home-seal svg { width: 38px; height: 38px; }
       #page-chat .empty.home h2 { font-size: 24px; }
       .home-sub { font-size: 12.5px; }
       #page-chat .composer-wrap { padding: 8px 14px 12px; }
-      #page-chat .composer { border-radius: 18px; padding: 10px 12px 8px 14px; }
+      #page-chat .composer { border-radius: 14px; padding: 10px 12px 8px 14px; }
       .modal.is-drawer { align-items: flex-end; }
       .modal.is-drawer .modal-card {
-        width: 100%; height: 84dvh; border-radius: 20px 20px 0 0;
+        width: 100%; height: 84dvh; border-radius: 16px 16px 0 0;
         border: 1px solid var(--line); border-bottom: 0;
         animation: sheet-in .22s cubic-bezier(.22, 1, .36, 1) both;
       }
-      .auth-card { padding: 24px 20px 20px; border-radius: 18px; }
+      .auth-card { padding: 24px 20px 20px; border-radius: 14px; }
     }
   </style>
 </head>
@@ -4729,7 +4741,22 @@
 <div class="auth-gate" id="auth-gate">
   <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     <div class="auth-mark">
-      <div class="auth-logo" aria-hidden="true">言</div>
+      <div class="auth-logo" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none">
+          <defs>
+            <linearGradient id="yj-mark-auth" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" style="stop-color:var(--mark-a)"/>
+              <stop offset="52%" style="stop-color:var(--mark-b)"/>
+              <stop offset="100%" style="stop-color:var(--mark-c)"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5" stroke="url(#yj-mark-auth)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5" stroke="url(#yj-mark-auth)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.5 14.5H23.5" stroke="url(#yj-mark-auth)" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M12.5 21.5H19.5" stroke="url(#yj-mark-auth)" stroke-width="2.1" stroke-linecap="round" opacity=".68"/>
+          <circle cx="24" cy="21.5" r="1.75" style="fill:var(--mark-c)"/>
+        </svg>
+      </div>
       <div>
         <b>言据</b>
         <span>言必有据 · 句句可查</span>
@@ -4775,12 +4802,19 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 96 96">
-          <rect x="12" y="12" width="72" height="72" rx="16" fill="none"
-                stroke="currentColor" stroke-opacity=".5" stroke-width="3"/>
-          <text x="48" y="64" text-anchor="middle" fill="currentColor"
-                font-family="Georgia, 'Songti SC', 'SimSun', serif"
-                font-size="44" font-weight="700">言</text>
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none">
+          <defs>
+            <linearGradient id="yj-mark-side" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" style="stop-color:var(--mark-a)"/>
+              <stop offset="52%" style="stop-color:var(--mark-b)"/>
+              <stop offset="100%" style="stop-color:var(--mark-c)"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5" stroke="url(#yj-mark-side)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5" stroke="url(#yj-mark-side)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.5 14.5H23.5" stroke="url(#yj-mark-side)" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M12.5 21.5H19.5" stroke="url(#yj-mark-side)" stroke-width="2.1" stroke-linecap="round" opacity=".68"/>
+          <circle cx="24" cy="21.5" r="1.75" style="fill:var(--mark-c)"/>
         </svg>
       </div>
       <div class="brand-text">
@@ -5202,19 +5236,19 @@
 
   /* 偏好只影响这台设备的界面，不参与检索；口令不进这里 */
   const DEFAULT_PREFS = {
-    startPage: 'chat', reducedMotion: false, theme: 'light',
+    startPage: 'chat', reducedMotion: false, theme: 'dark',
     tools: DEFAULT_TOOLS
   };
 
-  // 四套色板：奶油（默认暖纸·赤陶）、深色（暖石墨·柔陶土）、雪白（冷白·墨蓝）、
+  // 四套色板：石墨（默认深石墨·科技蓝）、雪白（极简冷白·墨蓝）、奶油（宣纸暖白·赤陶）、
   // 琉璃（克制暗靛磨砂）。dot 是色卡圆点用的固定色，不跟当前主题走。
   const THEMES = [
+    {key: 'dark', name: '石墨', en: 'Graphite', dot: '#3b82f6', bg: '#0d0f12',
+     card: '#15181e', ink: '#f1f5f9', line: 'rgba(255,255,255,.14)', side: '#111419', brand: '#3b82f6'},
+    {key: 'snow', name: '雪白', en: 'Snow', dot: '#2563eb', bg: '#ffffff',
+     card: '#ffffff', ink: '#0f172a', line: '#e2e8f0', side: '#f8fafc', brand: '#2563eb'},
     {key: 'light', name: '奶油', en: 'Editorial', dot: '#b85328', bg: '#faf9f5',
      card: '#ffffff', ink: '#1c1917', line: '#e7e1d6', side: '#f2efe7', brand: '#b85328'},
-    {key: 'dark', name: '深色', en: 'Charcoal', dot: '#e08660', bg: '#171513',
-     card: '#211e1b', ink: '#f4efe8', line: '#342f2a', side: '#1e1b18', brand: '#e08660'},
-    {key: 'snow', name: '雪白', en: 'Snow', dot: '#2563eb', bg: '#f7f9fc',
-     card: '#ffffff', ink: '#0f172a', line: '#e2e8f0', side: '#eff3f8', brand: '#2563eb'},
     {key: 'glass', name: '琉璃', en: 'Indigo', dot: '#9d74f5', bg: '#11111b',
      card: '#1b1b2b', ink: '#f5f4fa', line: 'rgba(255,255,255,.15)', side: '#161626', brand: '#9d74f5'}
   ];
@@ -6260,7 +6294,22 @@
 
   function emptyState() {
     const wrap = el('div', 'empty home');
-    wrap.appendChild(el('div', 'home-seal', '言'));
+    const seal = el('div', 'home-seal');
+    seal.setAttribute('aria-hidden', 'true');
+    seal.innerHTML =
+      '<svg class="brand-mark" viewBox="0 0 36 36" fill="none">' +
+      '<defs><linearGradient id="yj-mark-home" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">' +
+      '<stop offset="0%" style="stop-color:var(--mark-a)"/>' +
+      '<stop offset="52%" style="stop-color:var(--mark-b)"/>' +
+      '<stop offset="100%" style="stop-color:var(--mark-c)"/>' +
+      '</linearGradient></defs>' +
+      '<path d="M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5" stroke="url(#yj-mark-home)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5" stroke="url(#yj-mark-home)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M12.5 14.5H23.5" stroke="url(#yj-mark-home)" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<path d="M12.5 21.5H19.5" stroke="url(#yj-mark-home)" stroke-width="2.1" stroke-linecap="round" opacity=".68"/>' +
+      '<circle cx="24" cy="21.5" r="1.75" style="fill:var(--mark-c)"/>' +
+      '</svg>';
+    wrap.appendChild(seal);
     wrap.appendChild(el('h2', null, salutation() + '，想查点什么？'));
     wrap.appendChild(el('p', 'home-sub', '先查知识库，有依据才带逐字引用，资料没写会直说'));
     return wrap;
@@ -11975,7 +12024,7 @@
   /* ---------- 设置 ---------- */
   function applyPrefs() {
     document.documentElement.classList.toggle('reduce-motion', !!state.prefs.reducedMotion);
-    const theme = state.prefs.theme || 'light';
+    const theme = state.prefs.theme || 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     const hit = THEMES.filter(t => t.key === theme)[0];
@@ -11994,7 +12043,7 @@
     {key: 'general', group: '个人', icon: 'i-gear', label: '通用',
      lede: '启动页与界面动效。'},
     {key: 'appearance', group: '个人', icon: 'i-sun', label: '外观',
-     lede: '四套主题色板，点选立即生效；默认使用温润耐读的宣纸奶油。'},
+     lede: '四套主题色板，点选立即生效；默认使用冷静纯净的深石墨。'},
     {key: 'data', group: '个人', icon: 'i-db', label: '本机数据',
      lede: '所有内容都保存在本机浏览器，清掉就找不回来。'},
     {key: 'tools', group: '服务', icon: 'i-tool', label: '工具',
@@ -12420,11 +12469,11 @@
     const sec = setSection('主题',
       '点选任意色板卡片立即生效，实时预览整站配色。');
     const row = setRow('配色方案',
-      '奶油（默认）是宣纸暖白 + 赤陶；深色是暖石墨黑 + 柔陶土；雪白是冷白纸面 + 墨蓝；' +
+      '石墨（默认）是深石墨黑 + 科技蓝；雪白是极简冷白 + 墨蓝；奶油是宣纸暖白 + 赤陶；' +
       '琉璃是克制暗靛磨砂。');
     row.row.classList.add('set-row-block');
     const grid = el('div', 'set-themes');
-    const picked = state.prefs.theme || 'light';
+    const picked = state.prefs.theme || 'dark';
     THEMES.forEach(t => {
       grid.appendChild(themeCard(t, picked === t.key, () => {
         if (state.prefs.theme === t.key) return;
