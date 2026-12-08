@@ -1,8 +1,14 @@
 {
-  "version": "0.86.0",
-  "released": "2026-11-28",
+  "version": "0.87.0",
+  "released": "2026-12-08",
   "name": "言据",
   "history": [
+    {
+      "version": "0.87.0",
+      "date": "2026-12-08",
+      "title": "Wiki-Graph 多跳检索、MCP 可信事实层、健康体检与反重力 v4.0 界面",
+      "notes": "新增 Wiki-Graph 三层图谱 1–2 跳跨文档可验证检索、标准 JSON-RPC 2.0 MCP Server（stdio + POST /mcp，含 verify_claim 声明核查）、知识库健康体检（跨文档冲突侦测与拒答盲区自愈回放）、18 篇多领域公司知识库、反重力 Catppuccin v4.0 视觉体系与有机力导向知识图谱右侧详情边栏，配套可复现离线基准评测脚本。"
+    },
     {
       "version": "0.86.0",
       "date": "2026-11-28",

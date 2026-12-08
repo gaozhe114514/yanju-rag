@@ -1,112 +1,120 @@
-# 言据 · 可引用知识库与通用 Agent
+# 言据（Yanju RAG）· 可审计的 Agent 事实层与多跳知识库
 
 [![tests](https://github.com/gaozhe114514/yanju-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/gaozhe114514/yanju-rag/actions/workflows/tests.yml)
 
-> 一个可审计、会自愈、能给任意 Agent 当可信记忆体的活知识库：答得出来就带逐字引用，答不出来就明说。
+> **一个可审计、会自愈、能给任意 Agent 当可信记忆体的企业知识库**：答得出来就带逐字原文引用，答不出来就明说并记缺口。
 
-**当前版本 v0.86.0** ｜ 514 条测试通过 ｜ Python 3.11 · FastAPI · LangGraph · MCP · PostgreSQL 16 + pgvector · 单文件零构建前端
+**当前版本 `v0.87.0`** ｜ **514 条单元测试全绿** ｜ **在线演示**：[http://101.42.26.64/](http://101.42.26.64/) ｜ Python 3.11 · FastAPI · LangGraph · MCP · PostgreSQL 16 + pgvector · 单文件零构建前端
 
-![问答首页（琉璃主题）](docs/screens/home-glass-1440.png)
+![言据问答首页（反重力 Catppuccin 主题）](docs/screens/home-catppuccin-1440.png)
 
-## 它是什么
+---
 
-言据是一个「先查资料、再回答」的通用 Agent。普通问题直接聊；问到公司资料、产品手册、个人笔记时，它会调用知识库检索，并把答案落在原文上。每条结论都必须逐字命中原文；资料没覆盖的问题直接说没覆盖，并把缺口记下来。
+## 为什么做「言据」
 
-默认知识库内置 12 篇示例资料，**长期公开、不用登录、不用账号**：可以直接提问、点引用看原文；公司知识库预置 18 篇企业制度、研发规范、故障应急、信息安全与客户支持资料，登录后全员可读、管理员可维护。公网部署若要保持免登录，不要设置 `KB_ACCESS_TOKEN`。登录后还可以继续新建公司知识库或个人知识库，上传自己的 PDF / Word / PPT / Excel / Markdown / 图片等资料。
+普通 RAG 问答在企业真实场景里常有四个痛点：**幻觉编造引用、跨文档多跳漏证据、新旧制度冲突无人察觉、外部 Agent 无法复用可信知识**。
+
+言据围绕「**可验证（Verifiable）**」与「**可自愈（Self-Healing）**」构建完整工程闭环：
+- **Agent 只做编排，不碰事实**：LangGraph 状态图 + 原生 Function Calling 决定直答、实时工具或检索知识库；一旦进入 `search_kb`，强制经过拒答闸门与逐字引用校验，任何路径都无法绕过。
+- **三层知识图谱反哺检索**：将 `Wiki 页面 — 实体 — 原文片段` 构成有机力导向图谱，支持在前端点击节点滑出右侧详情边栏浏览，并在检索阶段沿共享实体与双向内链做 1–2 跳跨文档证据展开。
+- **原生 MCP 可信事实层**：内置标准 JSON-RPC 2.0 MCP Server（`stdio` + `POST /mcp`），可直接挂载给 Claude Code / Cursor 做防幻觉检索与 `verify_claim` 声明核查。
+- **内置可体验语料**：默认知识库内置 12 篇公开示例（免登录只读）；公司知识库预置 18 篇多领域企业制度与研发规范（含新旧差旅标准冲突样本，登录后全员可读、管理员可维护）。
+
+---
+
+## 界面一览
+
+| 有机力导向知识图谱与右侧详情边栏 | 多级目录知识库工作台（18 篇公司规范） |
+|---|---|
+| <img src="docs/screens/graph-drawer-1440.png" width="100%" alt="有机知识图谱与右侧详情边栏"> | <img src="docs/screens/library-docs-1440.png" width="100%" alt="多级目录知识库工作台"> |
+
+| 知识库健康体检：跨文档冲突侦测与 `verify_claim` | 在线问答与防幻觉闭环流程图 |
+|---|---|
+| <img src="docs/screens/health-check-1440.png" width="100%" alt="知识库健康体检与冲突侦测"> | <img src="docs/screens/workflow-archify-1440.png" width="100%" alt="可验证问答与多跳检索流程图"> |
+
+---
 
 ## 核心能力
 
-| 能力 | 说明 |
+| 模块 | 实现机制 |
 |---|---|
-| Wiki-Graph 多跳可验证检索 | 将 `Wiki 页面 — 实体 — 原文片段` 三层知识图谱反哺进检索：Hop 1 混合检索后沿共享实体与内链自动做 1–2 跳跨文档证据展开，输出可点击回跳原文的 **「证据路径」**，仍严格走拒答闸门与逐字引用校验 |
-| 原生 MCP 可信事实层 | 内置标准 JSON-RPC 2.0 MCP Server（支持 `stdio` 与 `POST /mcp`），向 Claude Code / Cursor 暴露 `ask_verified`、`verify_claim`（声明逐字事实核查）、`search_kb`、`list_collections`、`read_wiki`、`query_graph` 6 个工具 |
-| 知识体检与缺口自愈 | 知识库内置「健康体检」中心：跨文档定量标准与规则极性**冲突侦测**（并排逐字原文对照）、历史拒答盲区聚类与**一键回放自愈验证**、以及单条声明快速核查 |
-| 可引用问答 | 问题理解 → BM25 + 向量召回 → RRF → Cross-Encoder 精排 → 图谱多跳展开 → 拒答闸门 → 生成 → 引用逐字校验；校验不过重试一次，仍不过就拒答 |
-| 知识库与自动 Wiki / 图谱 | 一级导航；多级文件夹真树、每库独立切片参数、检索测试、自动 Wiki（可编辑与版本对比）、独立全宽三层知识图谱；默认库免登录只读、公司库登录可读、个人库仅本人可见 |
-| 统一 Agent 与引用回跳 | LangGraph + 原生函数调用；引用点击从桌面右侧滑出「原文对照抽屉」高亮定位原句；内置实时工具可在设置页按需开关 |
-| 账号与创作 | 注册登录、管理员管账号、跨设备同步；支持主题大纲创作并导出 Word `.docx` / PPT `.pptx` / Markdown `.md` |
-| 界面 | 反重力 Catppuccin 雾灰白（`#EAECF0` + 纯白聊天框 + `#8839EF` 点睛，默认）+ 石墨 / 雪白 / 琉璃四套即时换肤主题，Markdown 层次化回复排版，桌面与手机一套页面 |
+| **LangGraph 有界编排** | `plan → agent(原生函数调用，最多 2 轮) → search_kb → gate → generate(强制 JSON) → verify(逐字校验) → retry(限 1 次) / refuse`；流式 SSE 校验未过自动发 `reset` 清空重试；线程记忆支持内存与 PostgreSQL `PostgresSaver` checkpoint |
+| **混合检索 + 图谱多跳** | 进程内中文 bigram BM25 + `pgvector` HNSW 向量（`bge-small-zh-v1.5`）→ RRF 融合 → `bge-reranker-v2-m3` Cross-Encoder 精排 → Wiki-Graph 1–2 跳跨文档证据展开（输出可回跳原文的 `evidence_path`） |
+| **防幻觉硬约束** | 生成强制 JSON；每条引用 `quote` 须逐字命中原文 chunk（去空白 ≥ 6 字），首次不过改写查询重检 1 次，仍不过直接拒答并落库 `gap_log` |
+| **原生 MCP 事实层** | JSON-RPC 2.0（`stdio` + HTTP `POST /mcp`），暴露 `ask_verified`、`verify_claim`（三态声明核查）、`search_kb`、`list_collections`、`read_wiki`、`query_graph` 共 6 个工具 |
+| **健康体检与自愈** | 跨文档定量标准与规则极性冲突侦测（并排逐字原文对照）、历史拒答盲区聚类与一键回放自愈验证、单条声明实时核查 |
+| **多格式进料与权限** | 支持 PDF / Word / Excel / PPT / Markdown / HTML / 图片本地 OCR 与结构化表格提取；支持多级文件夹真树、每库独立切片参数、编辑版本对比、默认/公司/个人三类可见性隔离 |
 
-| 知识库：默认库免登录可试用 | 设置：四套主题，琉璃为默认 |
-|---|---|
-| <img src="docs/screens/collection-glass-1440.png" width="100%" alt="知识库"> | <img src="docs/screens/settings-glass-1440.png" width="100%" alt="设置"> |
+---
 
-## Agent 层
+## 离线基准评测（零 API Key，一键可复现）
 
-输入条只有一个 **输入设置** 入口：资料范围 + 人格。没有模式切换，也没有关键词路由器：
-每次提问都把工具定义一起交给 DeepSeek，由模型自己决定直接回答还是调用工具。
-
-- 普通对话（「我不想上班，上班好累」）直接回答；
-- 问公司资料 / 产品手册 / 自己的笔记时，调用 `search_kb`，回答带逐字引用；
-- 问「这个库有多少资料 / 有哪些文档」时，调用 `kb_overview`，直接读知识库元数据；
-- 问天气、空气质量、股价、汇率、IP 归属、时间、计算、单位换算、最新消息、官网时，调用对应工具；已有网址时直接抓网页正文；
-- 明确问知识库但资料没有时，明说「资料里没有」，不编答案。
-
-- **标准函数调用循环**：模型返回 `tool_calls` → 服务端执行 → 把结果作为 `tool` 消息回给模型 → 再回答，最多两轮；同一工具同一轮不重复调用。
-- **不动检索**：`search_kb` 调用原来的 BM25 + 向量 → RRF → Cross-Encoder，只把 top 片段暴露成工具；一旦调用检索，仍走原拒答闸门与逐字引用校验。
-- **硬约束不变**：引用逐字命中原文；失败重试一次后拒答；资料不足写缺口日志。
-- **线程记忆**：默认进程内，配 `DATABASE_URL` 后自动切到 PostgreSQL checkpoint；换账号拿旧线程号会新建线程。
-- **接口**：`POST /agent/stream`（SSE）；`/chat`、`/chat/stream` 保留给脚本与老客户端。
-
-细节与取舍见 [Agent 层](docs/Agent层.md)。
-
-## 系统架构
-
-![系统架构](docs/fig2_architecture.png)
-
-- **存储**：PostgreSQL + pgvector 保存知识库、文档、片段、向量、账号、缓存与日志；BM25 在应用进程内。
-- **在线链路**：函数调用决定直接回答 / 检索 / 工具 → 检索后走拒答闸门 → 生成（强制 JSON）→ 引用逐字校验 → 失败重试 → 仍失败拒答；资料不足时写缺口日志。
-- **前端**：`web/index.html` 单文件，hash 路由，流式输出，无构建步骤。
-
-更细的选型与取舍见 [架构设计](docs/架构设计.md)。
-
-## 快速开始
-
-### Docker（含 PostgreSQL）
+基于 18 篇企业文档（49 原文片段）与本地真实 `BAAI/bge-small-zh-v1.5` + `BAAI/bge-reranker-v2-m3` 模型实测：
 
 ```bash
-cp .env.example .env          # 填 DEEPSEEK_API_KEY / KB_ACCESS_TOKEN / POSTGRES_PASSWORD
-mkdir -p logs && sudo chown -R 1000:1000 logs
-docker compose up -d --build  # 首次 10~30 分钟，含 2.4GB 模型
-curl -s http://127.0.0.1:8000/health
-```
+# 全链路基准评测（36 单跳 + 12 库外负样本 + 10 声明核查 + 10 引用防幻觉 + 冲突侦测）
+py -3.11 scripts/eval_benchmark.py
 
-### 本地预览（Windows 一键）
-
-双击仓库根目录的 `dev.cmd`，浏览器打开 `http://127.0.0.1:8011/`。改前端保存后 `Ctrl+F5`；改后端会自动重启。
-
-### 本地 mock（不需要 API key）
-
-```bash
-py -3.11 -m uvicorn api.app:app --host 127.0.0.1 --port 8000
-# 浏览器打开 http://127.0.0.1:8000
-```
-
-mock provider 只取 top-1 的答案，用来验证链路，不是真生成。默认知识库的示例资料在 `data/curated/default/`，启动时自动灌入。
-
-> 项目按 Python 3.11 维护；Windows 上用 `py -3.11`（或先激活 3.11 的虚拟环境），不要用 Microsoft Store 的 `python` 占位符。
-
-### 运行测试与离线对比评测
-
-```bash
-# 全量单元测试（514 条）
-py -3.11 -m unittest discover -s tests -t . -v
-
-# 可复现的反幻觉与图谱多跳对比评测（零 API key）
+# 跨文档多跳与声明核查专项评测
 py -3.11 scripts/eval_innovations.py
 ```
 
-离线对比评测结果（`scripts/eval_innovations.py`）：
+### 1. 单跳检索对比（36 题，含标准问法与口语同义改写）
 
-| 评测项 | 基线 / 指标 | 结果 |
+| 检索方案 | Recall@1 | Recall@3 | MRR@3 | CPU P50 耗时 | 说明 |
+|---|---:|---:|---:|---:|---|
+| 仅 BM25（中文 bigram） | 94.4% | 100.0% | 0.972 | 0.1 ms | 词面精准，口语改写偶有首条偏移 |
+| Hybrid（BM25 + `bge-small-zh-v1.5` + RRF） | 88.9% | 100.0% | 0.944 | 11.6 ms | 候选召回全覆盖，但 RRF 排序受词面/语义权重影响 |
+| **Hybrid + Cross-Encoder（`bge-reranker-v2-m3`）** | **100.0%** | **100.0%** | **1.000** | 8049 ms | Top-1 较 BM25 提升 **+5.6pp**，较 RRF 提升 **+11.1pp**；配合弱证据跳过与 24h 版本缓存控延迟 |
+
+### 2. 防幻觉、多跳与冲突侦测实测
+
+| 评测维度 | 测试集 | 实测结果 |
 |---|---|---|
-| 跨文档多跳完整召回（top-2 上下文） | 单跳混合检索 → **Wiki-Graph 多跳** | `67% (2/3)` → **`100% (3/3)`** |
-| 声明事实核查（`verify_claim`） | supported / contradicted / unsupported 三态准确率 | **`100% (5/5)`** |
-| 跨文档冲突侦测 | 新旧差旅制度住宿标准冲突（300 元/晚 vs 500 元/晚） | **精准检出并定位双方原文** |
+| 拒答闸门（`hybrid-ce`，阈值 0.25） | 12 库外负样本 + 36 库内正样本 | 库外拒答率 **100.0% (12/12)**，库内误拒率 **2.8% (1/36)** |
+| 引用逐字校验（`verify_payload`） | 5 合法引用 + 5 编造/篡改/过短/错配 | 合法通过 **100% (5/5)**，幻觉拦截 **100% (5/5)** |
+| 跨文档多跳完整召回（top-2 上下文） | `scripts/eval_innovations.py` | 单跳 `67% (2/3)` → **Wiki-Graph 多跳 `100% (3/3)`** |
+| 声明事实核查（`verify_claim`） | 专项集（5 条）/ 企业全库集（10 条） | **100% (5/5)** / **80% (8/10)**（三态：`supported / contradicted / unsupported`） |
+| 跨文档规则冲突侦测 | 18 篇公司制度库 | 精准检出 2026 新版 vs 2025 旧版差旅住宿标准冲突并定位双方原文 |
 
-### 接入 Claude Code / Cursor（MCP）
+---
 
-一行配置把言据挂载为外部 Agent 的防幻觉知识库（也支持通过 HTTP `POST /mcp` 调用）：
+## 关键工程选型与取舍
+
+| 选型项 | 当前方案 | 为什么这么选（2C4G 生产约束） |
+|---|---|---|
+| 业务库 + 向量库 | **PostgreSQL 16 + pgvector（HNSW）** | 单库统一承载知识库、权限、会话 checkpoint 与 512 维向量，免去维护独立 Milvus/Qdrant 集群的内存与同步开销 |
+| 中文词面检索 | **应用进程内中文 bigram BM25** | 省去 Postgres `zhparser` 分词扩展运维成本，数万片段以内毫秒级响应（P50 0.1 ms） |
+| 向量与精排 | **`bge-small-zh-v1.5` + `bge-reranker-v2-m3`** | CPU 仅精排 top-10 候选；双路均弱证据时跳过精排直达拒答闸门；按检索模式/模型/库版本隔离 24h 缓存，兼顾精度与响应时间 |
+| 可信输出 | **强制 JSON + 逐字校验 + 限 1 次重试** | 拒绝“大概一致”的软评估；引用必须逐字命中原文片段，宁可拒答写缺口日志也不放行幻觉 |
+| 前端架构 | **`web/index.html` 单文件零构建** | 零打包依赖、部署即生效；反重力 Catppuccin 雾灰白默认主题 + 石墨/雪白/琉璃四套即时换肤，桌面与手机一套页面 |
+
+更多架构与数据模型细节见 [架构设计](docs/架构设计.md)、[Agent 层](docs/Agent层.md) 与 [存储层](docs/存储层.md)。
+
+---
+
+## 快速开始
+
+### 1. Docker 一键部署（含 PostgreSQL + pgvector）
+
+```bash
+cp .env.example .env          # 配置 DEEPSEEK_API_KEY / POSTGRES_PASSWORD（公网按需设 KB_ACCESS_TOKEN）
+mkdir -p logs && sudo chown -R 1000:1000 logs
+docker compose up -d --build
+curl -s http://127.0.0.1:8000/health
+```
+
+### 2. 本地预览与测试（Python 3.11）
+
+```bash
+# 本地启动（未配 API Key 自动走抽取式 mock，可完整体验链路与界面）
+py -3.11 -m uvicorn api.app:app --host 127.0.0.1 --port 8011 --reload
+
+# 全量单元测试（514 条）
+py -3.11 -m unittest discover -s tests -t .
+```
+
+### 3. 作为 MCP Server 接入 Claude Code / Cursor
 
 ```json
 {
@@ -119,34 +127,31 @@ py -3.11 scripts/eval_innovations.py
 }
 ```
 
-## 文档
-
-| 文档 | 内容 |
-|---|---|
-| [设计规范](design.md) | 配色、字体、间距、组件与布局的唯一来源；改界面前先读 |
-| [架构设计](docs/架构设计.md) | 在线链路、分层架构、数据模型、选型理由、成本与落地顺序 |
-| [功能说明](docs/功能说明.md) | 产品框架、默认 / 公司 / 个人知识库、权限、文件进料、账号同步 |
-| [Agent 层](docs/Agent层.md) | LangGraph 状态图、search_kb、线程记忆、SSE 事件与边界 |
-| [在线问答与接口](docs/接口.md) | 启动方式、HTTP 接口一览、访问口令、限流与缓存 |
-| [存储层](docs/存储层.md) | PostgreSQL + pgvector 的表结构与知识库数据模型 |
-| [部署](docs/部署.md) | 云服务器 ECS 上的 Docker + Nginx + 口令 + 限流，含部署记录 |
-| [更新记录](docs/更新记录.md) | 按里程碑合并的版本摘要，细节回 git log |
-
-参考资料：[WeKnora 接入](docs/WeKnora接入.md)、[借鉴 WeKnora 的改造方案](docs/借鉴WeKnora-改造方案.md)。
+---
 
 ## 目录结构
 
+```text
+agent/       LangGraph 状态图、原生函数调用循环、工具与线程记忆（内存 / Postgres）
+answer/      拒答闸门、强制 JSON 生成、逐字引用校验、版本隔离缓存、表格统计与文档创作
+api/         FastAPI 路由、账号权限、并发槽位与限流、缺口反馈、MCP HTTP 与健康体检接口
+kb/          默认/公司/个人知识库、多格式解析与本地 OCR、自动 Wiki/实体图谱、冲突侦测与自愈
+mcp_server/  标准 JSON-RPC 2.0 MCP Server（stdio / HTTP）与 verify_claim 声明核查器
+retrieval/   中文 bigram BM25、pgvector 向量召回、RRF 融合、Cross-Encoder 精排与 Wiki-Graph 多跳
+db/          PostgreSQL + pgvector 数据模型与迁移
+scripts/     离线全链路基准评测（eval_benchmark.py / eval_innovations.py）
+web/         单文件零构建前端（反重力 Catppuccin v4.0 主题、有机知识图谱与右侧详情边栏）
+tests/       514 条单元与接口测试
 ```
-agent/       LangGraph 状态图、工具、线程记忆
-answer/      检索后的回答链路：拒答、生成、逐字校验、缓存、创作
-api/         FastAPI、账号、权限、缺口、反馈与创新路由（MCP / 健康体检）
-kb/          知识库、默认资料、文件解析、自动 Wiki 与健康体检（冲突/自愈）
-mcp_server/  原生 MCP 协议服务端（stdio / HTTP）与声明事实核查器
-retrieval/   BM25、向量、RRF、精排与 Wiki-Graph 多跳检索
-db/          PostgreSQL 存取与 schema
-web/         单文件零构建前端
-data/
-  curated/default/   默认知识库示例资料（内置只读）
-  work/              本机运行产物（不入库）
-tests/       单元与接口测试
-```
+
+## 文档导航
+
+| 文档 | 内容 |
+|---|---|
+| [设计规范](design.md) | 配色、字体、间距、组件与布局规范 |
+| [架构设计](docs/架构设计.md) | 在线链路、分层架构、数据模型与核心设计决策 |
+| [Agent 层](docs/Agent层.md) | LangGraph 状态图、原生工具调用、线程记忆与 SSE 事件 |
+| [功能说明](docs/功能说明.md) | 产品框架、三类知识库权限、文件进料与跨设备同步 |
+| [在线问答与接口](docs/接口.md) | HTTP 接口一览、访问口令、限流与缓存策略 |
+| [存储层](docs/存储层.md) | PostgreSQL + pgvector 表结构与索引设计 |
+| [部署指南](docs/部署.md) | ECS Docker + Nginx 部署、热更新与历次上线记录 |
