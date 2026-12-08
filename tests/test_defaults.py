@@ -21,7 +21,7 @@ class DefaultDocsTest(unittest.TestCase):
 
     def test_company_docs_cover_core_domains(self):
         docs = load_company_docs(COMPANY_DIR)
-        self.assertGreaterEqual(len(docs), 18)
+        self.assertGreaterEqual(len(docs), 22)
         self.assertTrue(all(len(d["text"]) >= 100 for d in docs))
         self.assertTrue(all(d["title"] for d in docs))
         folders = {d["folder"] for d in docs}
@@ -51,7 +51,7 @@ class DefaultDocsTest(unittest.TestCase):
         self.assertEqual(first["name"], "公司知识库")
         self.assertEqual(first["visibility"], "shared")
         n_docs = len(lib.list_documents(first["id"]))
-        self.assertGreaterEqual(n_docs, 18)
+        self.assertGreaterEqual(n_docs, 22)
         # 重复灌入幂等，不产生重复文档
         again = ensure_company_library(lib, COMPANY_DIR)
         self.assertEqual(again["id"], first["id"])
