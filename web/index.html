@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#eaecf0">
   <!-- 前端版本写在这里，设置页会拿它和后端 /version 对照 -->
   <meta name="app-version" content="0.87.0">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%234C4F69'/%3E%3Cstop offset='60%25' stop-color='%236C54B8'/%3E%3Cstop offset='100%25' stop-color='%238839EF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='%23EAECF0' stroke='%23D5D9E3' stroke-width='1.5'/%3E%3Cpath d='M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 14.5H23.5' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M12.5 21.5H19.5' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round' opacity='.72'/%3E%3Ccircle cx='24' cy='21.5' r='1.85' fill='%238839EF'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M7 10.5L10.5 7H24.5L21 11.5H11.5V21L7 24.5V10.5Z' fill='%23181b26'/%3E%3Cpath d='M29 25.5L25.5 29H11.5L15 24.5H24.5V15L29 11.5V25.5Z' fill='%23181b26'/%3E%3Cpath d='M18 13.4L22.6 18L18 22.6L13.4 18L18 13.4Z' fill='%237c5cbf'/%3E%3C/svg%3E">
   <title>言据 · 可引用知识库</title>
   <script>
     // 首帧就把主题挂上，避免从默认色闪一下再变色；主脚本里 applyPrefs 会再同步一次。
@@ -6027,18 +6027,9 @@
     <div class="auth-mark">
       <div class="auth-logo" aria-hidden="true">
         <svg class="brand-mark" viewBox="0 0 36 36" fill="none">
-          <defs>
-            <linearGradient id="yj-mark-auth" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" style="stop-color:var(--mark-a)"/>
-              <stop offset="52%" style="stop-color:var(--mark-b)"/>
-              <stop offset="100%" style="stop-color:var(--mark-c)"/>
-            </linearGradient>
-          </defs>
-          <path d="M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5" stroke="url(#yj-mark-auth)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5" stroke="url(#yj-mark-auth)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12.5 14.5H23.5" stroke="url(#yj-mark-auth)" stroke-width="2.1" stroke-linecap="round"/>
-          <path d="M12.5 21.5H19.5" stroke="url(#yj-mark-auth)" stroke-width="2.1" stroke-linecap="round" opacity=".68"/>
-          <circle cx="24" cy="21.5" r="1.75" style="fill:var(--mark-c)"/>
+          <path d="M7 10.5L10.5 7H24.5L21 11.5H11.5V21L7 24.5V10.5Z" style="fill:var(--ink,#181b26)"/>
+          <path d="M29 25.5L25.5 29H11.5L15 24.5H24.5V15L29 11.5V25.5Z" style="fill:var(--ink,#181b26)"/>
+          <path d="M18 13.4L22.6 18L18 22.6L13.4 18L18 13.4Z" style="fill:var(--mark-c,#7c5cbf)"/>
         </svg>
       </div>
       <div>
@@ -6087,18 +6078,9 @@
     <div class="brand">
       <div class="logo" aria-hidden="true">
         <svg class="brand-mark" viewBox="0 0 36 36" fill="none">
-          <defs>
-            <linearGradient id="yj-mark-side" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" style="stop-color:var(--mark-a)"/>
-              <stop offset="52%" style="stop-color:var(--mark-b)"/>
-              <stop offset="100%" style="stop-color:var(--mark-c)"/>
-            </linearGradient>
-          </defs>
-          <path d="M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5" stroke="url(#yj-mark-side)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5" stroke="url(#yj-mark-side)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12.5 14.5H23.5" stroke="url(#yj-mark-side)" stroke-width="2.1" stroke-linecap="round"/>
-          <path d="M12.5 21.5H19.5" stroke="url(#yj-mark-side)" stroke-width="2.1" stroke-linecap="round" opacity=".68"/>
-          <circle cx="24" cy="21.5" r="1.75" style="fill:var(--mark-c)"/>
+          <path d="M7 10.5L10.5 7H24.5L21 11.5H11.5V21L7 24.5V10.5Z" style="fill:var(--ink,#181b26)"/>
+          <path d="M29 25.5L25.5 29H11.5L15 24.5H24.5V15L29 11.5V25.5Z" style="fill:var(--ink,#181b26)"/>
+          <path d="M18 13.4L22.6 18L18 22.6L13.4 18L18 13.4Z" style="fill:var(--mark-c,#7c5cbf)"/>
         </svg>
       </div>
       <div class="brand-text">
@@ -7606,16 +7588,9 @@
     mark.setAttribute('aria-hidden', 'true');
     mark.innerHTML =
       '<svg class="brand-mark" viewBox="0 0 36 36" fill="none">' +
-      '<defs><linearGradient id="yj-mark-home" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">' +
-      '<stop offset="0%" style="stop-color:var(--mark-a)"/>' +
-      '<stop offset="52%" style="stop-color:var(--mark-b)"/>' +
-      '<stop offset="100%" style="stop-color:var(--mark-c)"/>' +
-      '</linearGradient></defs>' +
-      '<path d="M18 7H10.5C8.57 7 7 8.57 7 10.5V22.5" stroke="url(#yj-mark-home)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="M18 29H25.5C27.43 29 29 27.43 29 25.5V13.5" stroke="url(#yj-mark-home)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="M12.5 14.5H23.5" stroke="url(#yj-mark-home)" stroke-width="1.95" stroke-linecap="round"/>' +
-      '<path d="M12.5 21.5H19.5" stroke="url(#yj-mark-home)" stroke-width="1.95" stroke-linecap="round" opacity=".62"/>' +
-      '<circle cx="24" cy="21.5" r="1.7" style="fill:var(--mark-c)"/>' +
+      '<path d="M7 10.5L10.5 7H24.5L21 11.5H11.5V21L7 24.5V10.5Z" style="fill:var(--ink,#181b26)"/>' +
+      '<path d="M29 25.5L25.5 29H11.5L15 24.5H24.5V15L29 11.5V25.5Z" style="fill:var(--ink,#181b26)"/>' +
+      '<path d="M18 13.4L22.6 18L18 22.6L13.4 18L18 13.4Z" style="fill:var(--mark-c,#7c5cbf)"/>' +
       '</svg>';
     wrap.appendChild(mark);
     wrap.appendChild(el('h2', null, salutation() + '，想查点什么？'));
