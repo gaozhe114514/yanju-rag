@@ -79,6 +79,20 @@ py -3.11 scripts/eval_innovations.py
 
 ---
 
+## 三联工程：事实层 / 执行层 / 评测层
+
+- **言据（本项目）**：可审计的事实层，回答必须逐字回到原文；通过 MCP 把 `search_kb`、`ask_verified`、
+  `verify_claim`、`read_wiki`、`query_graph` 等能力开放给其他 Agent。
+- **值守（[ops-copilot](https://github.com/gaozhe114514/ops-copilot)）**：高危变更受控的执行层，排查时通过
+  `YANJU_MCP_URL` 调言据检索故障规范，MCP 不可达时降级到内置 Runbook。
+- **衡据（[hengju-evalops](https://github.com/gaozhe114514/hengju-evalops)）**：数据治理与 7 维评测层，
+  通过 `yanju_http` 适配器对言据跑真实基准，检查引用、拒答、幻觉、延迟与成本。
+
+真实联调路径：`文档 → 衡据治理/数据集 → 言据知识库与 Wiki/实体图谱 → 值守诊断（MCP 取规范）→ 审批执行 → 衡据评测/Badcase 回流`。
+
+2026-12-10 真实基准：言据公司知识库跑 7 条 RAG 用例，通过 **5/7**、幻觉率 **0%**、拒答准确率 **100%**；
+两条失败分别是知识缺口（search-service 内存泄漏未覆盖）和回答未写出「审批」二字，记录在衡据评测库里。
+
 ## 关键工程选型与取舍
 
 | 选型项 | 当前方案 | 为什么这么选（2C4G 生产约束） |
