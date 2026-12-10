@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#eaecf0">
   <!-- 前端版本写在这里，设置页会拿它和后端 /version 对照 -->
   <meta name="app-version" content="0.87.0">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M7 10.5L10.5 7H24.5L21 11.5H11.5V21L7 24.5V10.5Z' fill='%23181b26'/%3E%3Cpath d='M29 25.5L25.5 29H11.5L15 24.5H24.5V15L29 11.5V25.5Z' fill='%23181b26'/%3E%3Cpath d='M18 13.4L22.6 18L18 22.6L13.4 18L18 13.4Z' fill='%237c5cbf'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="/logo.png">
   <title>言据 · 可引用知识库</title>
   <script>
     // 首帧就把主题挂上，避免从默认色闪一下再变色；主脚本里 applyPrefs 会再同步一次。
@@ -232,7 +232,7 @@
       background: linear-gradient(135deg, var(--brand-light), var(--brand-dark));
       display: grid; place-items: center; overflow: hidden;
     }
-    .logo svg { display: block; width: 100%; height: 100%; }
+    .logo svg, .logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .brand h1 { margin: 0; font-size: 15px; color: var(--surface-2); letter-spacing: .2px; }
     .brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted-soft); }
     .new-chat {
@@ -6026,11 +6026,7 @@
   <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     <div class="auth-mark">
       <div class="auth-logo" aria-hidden="true">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none">
-          <path d="M7 10.5L10.5 7H24.5L21 11.5H11.5V21L7 24.5V10.5Z" style="fill:var(--ink,#181b26)"/>
-          <path d="M29 25.5L25.5 29H11.5L15 24.5H24.5V15L29 11.5V25.5Z" style="fill:var(--ink,#181b26)"/>
-          <path d="M18 13.4L22.6 18L18 22.6L13.4 18L18 13.4Z" style="fill:var(--mark-c,#7c5cbf)"/>
-        </svg>
+        <img class="brand-mark" src="/logo.png" alt="言据">
       </div>
       <div>
         <b>言据</b>
@@ -6077,11 +6073,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="logo" aria-hidden="true">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none">
-          <path d="M7 10.5L10.5 7H24.5L21 11.5H11.5V21L7 24.5V10.5Z" style="fill:var(--ink,#181b26)"/>
-          <path d="M29 25.5L25.5 29H11.5L15 24.5H24.5V15L29 11.5V25.5Z" style="fill:var(--ink,#181b26)"/>
-          <path d="M18 13.4L22.6 18L18 22.6L13.4 18L18 13.4Z" style="fill:var(--mark-c,#7c5cbf)"/>
-        </svg>
+        <img class="brand-mark" src="/logo.png" alt="言据">
       </div>
       <div class="brand-text">
         <h1>言据</h1>
@@ -7587,11 +7579,7 @@
     const mark = el('div', 'home-sculpt-mark');
     mark.setAttribute('aria-hidden', 'true');
     mark.innerHTML =
-      '<svg class="brand-mark" viewBox="0 0 36 36" fill="none">' +
-      '<path d="M7 10.5L10.5 7H24.5L21 11.5H11.5V21L7 24.5V10.5Z" style="fill:var(--ink,#181b26)"/>' +
-      '<path d="M29 25.5L25.5 29H11.5L15 24.5H24.5V15L29 11.5V25.5Z" style="fill:var(--ink,#181b26)"/>' +
-      '<path d="M18 13.4L22.6 18L18 22.6L13.4 18L18 13.4Z" style="fill:var(--mark-c,#7c5cbf)"/>' +
-      '</svg>';
+      '<img class="brand-mark" src="/logo.png" alt="言据" style="width:100%;height:100%;object-fit:contain">';
     wrap.appendChild(mark);
     wrap.appendChild(el('h2', null, salutation() + '，想查点什么？'));
     return wrap;

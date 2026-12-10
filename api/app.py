@@ -2981,6 +2981,11 @@ def index() -> FileResponse:
     return FileResponse(ROOT / "web" / "index.html")
 
 
+@app.get("/logo.png")
+def logo_png() -> FileResponse:
+    return FileResponse(ROOT / "docs" / "logo.png", media_type="image/png")
+
+
 from api.innovations import create_innovations_router as _create_innovations_router  # noqa: E402
 
 app.include_router(_create_innovations_router(
