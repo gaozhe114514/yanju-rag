@@ -53,6 +53,7 @@
       try {
         signed = localStorage.getItem('yanju-account-token-v1') || '';
         skipped = sessionStorage.getItem('yanju-auth-skip-v1') || '';
+        if (/[?&]guest=1\b/.test(location.search)) { skipped = '1'; sessionStorage.setItem('yanju-auth-skip-v1', '1'); }
       } catch (e) {}
       if (!signed && skipped !== '1') root.classList.add('needs-auth');
     })();
